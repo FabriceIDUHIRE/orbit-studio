@@ -41,17 +41,6 @@ ABOUT_BODY = r'''
   </ol>
  </div>
 </section>
-<section class="band dark" id="universe">
- <div class="wrap uni">
-  <div class="uni-copy">
-   <span class="label">Where our founders are</span>
-   <h2 class="d">Kigali is the centre of our universe</h2>
-   <p class="lead">Every planet sits in its real direction from Kigali, and further out the further away the city is. Hover or tap one.</p>
-   <ul class="ulist" id="ulist"></ul>
-  </div>
-  <div class="umap" id="umap"><svg id="usvg" viewBox="-300 -300 600 600" role="img" aria-label="Map of founder cities around Kigali"></svg><div class="utip" id="utip" hidden></div></div>
- </div>
-</section>
 <section class="band" id="day">
  <div class="wrap">
   <div class="sec-head"><div><span class="label">A day at the studio</span><h2 class="d">Right now in Kigali</h2></div><div class="now"><b class="d" data-clock>--:--</b><span id="dayStatus">Checking the sky…</span></div></div>
@@ -125,29 +114,6 @@ ABOUT_CSS = r'''
 .s2{top:134px;background:var(--ink);color:#fff}.s2 p{color:#c9c9c3}
 .s3{top:158px;background:var(--or)}
 @media(max-width:700px){.sc{grid-template-columns:minmax(0,1fr)}.sc svg{max-width:150px;grid-row:1}}
-.uni{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.uni h2.d{max-width:min(100%,16ch)}
-.ulist{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 20px}
-.ulist button{width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px 0;background:none;border:0;border-bottom:1px solid #2c2c2c;color:#e4e4de;font:500 15px var(--text);cursor:pointer;text-align:left}
-.ulist button span{color:#9a9a94;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ulist button.on,.ulist button:hover{color:var(--or)}
-.umap{position:relative;width:100%;aspect-ratio:1}
-.umap svg{width:100%;height:100%;overflow:visible}
-.umap .ring{fill:none;stroke:#fff;stroke-opacity:.16;stroke-dasharray:3 6}
-.umap .rl{fill:#8a8a84;font:500 11px var(--text)}
-.umap .ln{stroke:#ff4b1f;stroke-width:1.2;stroke-opacity:.55;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
-.umap.in .ln{stroke-dashoffset:0}
-.umap .city{cursor:pointer}
-.umap .city circle.b{fill:#fff;transition:r .25s,fill .25s}
-.umap .city.on circle.b{fill:#ff4b1f}
-.umap .city circle.p{fill:none;stroke:#ff4b1f;stroke-opacity:.6;animation:pulse 2.6s ease-out infinite}
-@keyframes pulse{from{r:6;stroke-opacity:.7}to{r:22;stroke-opacity:0}}
-.umap .city text{fill:#fff;font:600 13px var(--text);paint-order:stroke;stroke:#0c0c0c;stroke-width:4px}
-.umap .kgl{fill:url(#kglG)}
-.utip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 18px));background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;white-space:nowrap;pointer-events:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-.utip b{display:block;font:800 18px var(--disp);font-stretch:115%;text-transform:uppercase}
-@media(max-width:860px){.uni{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.ulist{grid-template-columns:minmax(0,1fr)}}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .now{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .now b{font-size:clamp(48px,6vw,88px);line-height:.85}
@@ -218,30 +184,6 @@ function chFrame(){
  const max=chTrack.scrollWidth-chTrack.clientWidth;chTrack.style.transform=`translateX(${-p*max}px)`;
  $('#chBar').style.width=p*100+'%';$('#chYear').textContent=CH[Math.round(p*(CH.length-1))][0];
 }
-/* universe: real bearing and distance from Kigali */
-const K=[-1.9441,30.0619];
-const CITIES=[['Nairobi',-1.2921,36.8219,14],['Kampala',0.3476,32.5825,9],['Lagos',6.5244,3.3792,11],['Accra',5.6037,-0.1870,6],['Johannesburg',-26.2041,28.0473,7],['Dubai',25.2048,55.2708,4],['Lisbon',38.7223,-9.1393,5],['London',51.5072,-0.1276,8]];
-const rad=d=>d*Math.PI/180;
-const dist=(a,b)=>{const R=6371,dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]),x=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
-const bear=(a,b)=>{const y=Math.sin(rad(b[1]-a[1]))*Math.cos(rad(b[0])),x=Math.cos(rad(a[0]))*Math.sin(rad(b[0]))-Math.sin(rad(a[0]))*Math.cos(rad(b[0]))*Math.cos(rad(b[1]-a[1]));return Math.atan2(y,x)};
-const sc3=km=>Math.sqrt(km)*3.2;
-const cities=CITIES.map(c=>{const km=dist(K,[c[1],c[2]]),b=bear(K,[c[1],c[2]]),r=sc3(km);return {n:c[0],km:Math.round(km/10)*10,f:c[3],x:r*Math.sin(b),y:-r*Math.cos(b)}});
-const usvg=$('#usvg');const LBL={Lagos:14,Accra:-10,London:-6,Lisbon:8};
-usvg.innerHTML=`<defs><radialGradient id="kglG" cx="35%" cy="30%"><stop offset="0" stop-color="#ffc2a8"/><stop offset=".5" stop-color="#ff4b1f"/><stop offset="1" stop-color="#a52807"/></radialGradient></defs>`+
- [1000,3000,6000].map(km=>`<circle class="ring" r="${sc3(km)}"/><text class="rl" x="4" y="${-sc3(km)-6}">${km.toLocaleString('en-US')} km</text>`).join('')+
- cities.map(c=>{const L=Math.hypot(c.x,c.y);return `<line class="ln" x1="0" y1="0" x2="${c.x.toFixed(1)}" y2="${c.y.toFixed(1)}" style="--len:${L.toFixed(0)}"/>`}).join('')+
- `<circle class="kgl" r="26"/><text x="0" y="48" text-anchor="middle" style="fill:#fff;font:800 14px var(--disp);letter-spacing:.04em">KIGALI</text>`+
- cities.map((c,i)=>`<g class="city" data-c="${i}" tabindex="0" role="button" aria-label="${c.n}, about ${c.km.toLocaleString('en-US')} km from Kigali, ${c.f} founders"><circle class="p" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6" style="animation-delay:${i*.3}s"/><circle class="b" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${5+c.f/2.2}"/><text x="${(c.x+(c.x<0?-12:12)).toFixed(1)}" y="${(c.y+4+(LBL[c.n]||0)).toFixed(1)}" text-anchor="${c.x<0?'end':'start'}">${c.n}</text></g>`).join('');
-$('#ulist').innerHTML=cities.map((c,i)=>`<li><button type="button" data-c="${i}">${c.n}<span>≈${c.km.toLocaleString('en-US')} km · ${c.f}</span></button></li>`).join('');
-const umap=$('#umap'),utip=$('#utip');
-const showCity=i=>{$$('.city').forEach(g=>g.classList.toggle('on',+g.dataset.c===i));$$('#ulist button').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));if(i<0){utip.hidden=true;return}const c=cities[i],w=umap.clientWidth/600;utip.hidden=false;utip.innerHTML='';const b=document.createElement('b');b.textContent=c.n;utip.append(b,`≈${c.km.toLocaleString('en-US')} km from Kigali · ${c.f} founders`);utip.style.left=(c.x+300)*w+'px';utip.style.top=(c.y+300)*w+'px'};
-umap.addEventListener('pointerover',e=>{const g=e.target.closest('.city');if(g)showCity(+g.dataset.c)});
-umap.addEventListener('pointerleave',()=>showCity(-1));
-umap.addEventListener('focusin',e=>{const g=e.target.closest('.city');if(g)showCity(+g.dataset.c)});
-$('#ulist').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)showCity(+b.dataset.c)});
-$('#ulist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCity(+b.dataset.c)});
-$('#ulist').addEventListener('pointerleave',()=>showCity(-1));
-new IntersectionObserver(es=>{if(es[0].isIntersecting)umap.classList.add('in')},{threshold:.3}).observe(umap);
 /* a day at the studio, in Kigali time */
 const DAY=[['08:30','Coffee and stand-up'],['09:00','Deep work: design and code'],['12:30','Lunch at the corner café'],['14:00','Founder calls and reviews'],['16:00','User tests (Fridays)'],['17:30','Ship it, then home']];
 $('#sched').innerHTML=DAY.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span></li>`).join('');
