@@ -318,6 +318,23 @@ CONTACT_BODY = r'''
   </div>
  </div>
 </header>
+<section class="band dark nx" id="next">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="label">After you hit send</span><h2 class="d">What happens next</h2></div><p class="lead">No sales funnel and no ghosting. Here is exactly how the next two weeks go.</p></div>
+  <div class="nx-track" id="nxTrack" aria-hidden="true">
+   <svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path id="nxPath" class="nx-base" d="M0 70 C 170 10, 330 10, 500 60 S 830 120, 1000 50"/><path class="nx-fill" id="nxFill" d="M0 70 C 170 10, 330 10, 500 60 S 830 120, 1000 50"/></svg>
+   <i class="nx-node"></i><i class="nx-node"></i><i class="nx-node"></i><i class="nx-node"></i>
+   <span class="nx-dot" id="nxDot"></span>
+  </div>
+  <ol class="nx-steps" id="nxSteps">
+   <li class="nx-step"><span class="nx-when">Within a working day</span><b class="d nx-n">01</b><h3 class="d">We reply</h3><p>A real person reads your brief and sends two or three times to talk. No auto-replies.</p></li>
+   <li class="nx-step"><span class="nx-when">Day 2 to 3</span><b class="d nx-n">02</b><h3 class="d">A 30-minute call</h3><p>We ask about your users, your deadline and what launch day looks like. You get honest advice, even if we are not the right fit.</p></li>
+   <li class="nx-step"><span class="nx-when">3 days after the call</span><b class="d nx-n">03</b><h3 class="d">A fixed proposal</h3><p>Scope, price and launch date on one page. No hourly billing and no surprises later.</p></li>
+   <li class="nx-step"><span class="nx-when">Next open window</span><b class="d nx-n">04</b><h3 class="d">Kickoff</h3><p>We block the calendar, open a shared channel and start with two weeks of discovery.</p></li>
+  </ol>
+  <p class="nx-note">Not ready for a brief yet? <a href="mailto:hello@orbit.studio">Email hello@orbit.studio</a> and just say hi.</p>
+ </div>
+</section>
 '''
 CONTACT_CSS = r'''
 .ch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -370,6 +387,37 @@ legend{font-size:clamp(30px,3.4vw,46px);padding:0;margin-bottom:8px;position:rel
 .rocket{width:120px;height:120px;border-radius:50%;border:1.5px dashed #555;position:relative;animation:spin 3s linear infinite}
 .rocket span{position:absolute;left:50%;top:-10px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(255,75,31,.25)}
 .rocket::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#fff}
+
+/* what happens next */
+.nx .sec-head{align-items:end}
+.nx-track{position:relative;height:120px;margin-top:clamp(48px,6vw,80px)}
+.nx-track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nx-base{fill:none;stroke:#fff;stroke-opacity:.18;stroke-width:2;stroke-dasharray:4 8;vector-effect:non-scaling-stroke}
+.nx-fill{fill:none;stroke:var(--or);stroke-width:2.5}
+.nx-node{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#0c0c0c;border:2px solid #4a4a46;transition:border-color .4s,background .4s,transform .4s}
+.nx-node.on{border-color:var(--or);background:var(--or);transform:scale(1.15)}
+.nx-dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc2a8,#ff4b1f 55%,#b02a08);box-shadow:0 0 0 8px rgba(255,75,31,.16),0 0 40px rgba(255,75,31,.55);left:0;top:58%}
+.nx-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nx-step{border:1px solid #2c2c2a;border-radius:22px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:10px;min-height:280px;transition:border-color .5s,background .5s}
+.nx-step.on{border-color:rgba(255,75,31,.55);background:rgba(255,75,31,.06)}
+.nx-when{align-self:flex-start;font-size:13px;color:#b9b9b2;border:1px solid #3a3a38;border-radius:999px;padding:5px 12px}
+.nx-n{font-size:clamp(44px,4.4vw,68px);line-height:.9;color:#3a3a38;margin-top:14px;transition:color .5s}
+.nx-step.on .nx-n{color:var(--or)}
+.nx-step h3{font-size:clamp(20px,1.8vw,26px);margin:0;color:#fff}
+.nx-step p{margin:0;color:#b9b9b2;font-size:15px;line-height:1.55}
+.nx-note{margin:clamp(36px,4vw,56px) 0 0;color:#b9b9b2}
+.nx-note a{color:#fff;border-bottom:1px solid var(--or);text-decoration:none}
+.nx-note a:hover{color:var(--or)}
+@media(max-width:860px){
+ .nx-track{display:none}
+ .nx-steps{grid-template-columns:minmax(0,1fr);gap:14px;position:relative;padding-left:34px;margin-top:40px}
+ .nx-steps::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#2c2c2a}
+ .nx-steps::after{content:"";position:absolute;left:9px;top:8px;width:2px;height:calc((100% - 16px)*var(--p,0));background:var(--or)}
+ .nx-step{min-height:0;position:relative}
+ .nx-step::before{content:"";position:absolute;left:-31px;top:26px;width:12px;height:12px;border-radius:50%;background:#0c0c0c;border:2px solid #4a4a46;transition:border-color .4s,background .4s}
+ .nx-step.on::before{border-color:var(--or);background:var(--or)}
+ .nx-n{margin-top:4px}
+}
 '''
 CONTACT_JS = r'''
 const OPTS={need:['Brand identity','Product design','Website','Design system','Motion & 3D','Pitch deck'],budget:['$8–15k','$15–30k','$30–60k','$60k+'],when:['ASAP','1–2 months','3+ months','Not sure']};
@@ -390,4 +438,17 @@ $('#bform').addEventListener('submit',e=>{
  $('#done').hidden=false;
 });
 $('#again').onclick=()=>{$('#done').hidden=true;$('#bnav').hidden=false;$$('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('#bform').reset();show(0)};
+
+/* what happens next: a planet travels the orbit line as you scroll */
+(()=>{const sec=$('#next');if(!sec)return;const track=$('#nxTrack'),path=$('#nxPath'),dot=$('#nxDot'),steps=$$('.nx-step'),nodes=$$('.nx-node'),list=$('#nxSteps');
+ const VW=1000,VH=120,L=path.getTotalLength(),NX=[125,375,625,875],fill=$('#nxFill');fill.style.strokeDasharray=L+' '+L;
+ const yAt=x=>{let lo=0,hi=L;for(let k=0;k<22;k++){const m=(lo+hi)/2;path.getPointAtLength(m).x<x?lo=m:hi=m}return path.getPointAtLength(lo)};
+ nodes.forEach((n,i)=>{const p=yAt(NX[i]);n.style.left=p.x/VW*100+'%';n.style.top=p.y/VH*100+'%'});
+ let raf=0;const tick=()=>{raf=0;const vh=innerHeight,desk=getComputedStyle(track).display!=='none';
+  let t;if(reduce)t=1;else if(desk){const r=track.getBoundingClientRect();t=clamp((vh*.85-r.top)/(vh*.55),0,1)}else{const r=list.getBoundingClientRect();t=clamp((vh*.7-r.top)/r.height,0,1)}
+  sec.style.setProperty('--p',t);
+  if(desk){fill.style.strokeDashoffset=L*(1-t);const p=path.getPointAtLength(t*L);dot.style.left=p.x/VW*100+'%';dot.style.top=p.y/VH*100+'%';steps.forEach((s,i)=>{const on=p.x>=NX[i]-8;s.classList.toggle('on',on);nodes[i].classList.toggle('on',on)})}
+  else steps.forEach((s,i)=>s.classList.toggle('on',t>=(i+.15)/steps.length))};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);tick();
+})();
 '''
