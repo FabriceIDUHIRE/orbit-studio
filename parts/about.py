@@ -91,14 +91,14 @@ ABOUT_CSS = r'''
 .ch-track{flex:1;display:flex;align-items:center;gap:24px;padding:24px clamp(16px,5.3vw,80px);will-change:transform}
 .chap{flex:0 0 min(78vw,480px);height:min(56vh,480px);border-radius:28px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:12px;position:relative;overflow:hidden}
 .chap b.d{font-size:clamp(64px,8vw,120px);line-height:.8}
-.chap .pl{justify-self:center;align-self:center;position:relative;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffc2a8,#ff4b1f 48%,#a52807)}
-.chap .pl::after{content:"";position:absolute;inset:38% -22%;border:2px solid var(--ink);border-radius:50%;transform:rotate(-18deg)}
+.chap .pl{justify-self:center;align-self:center;--ri:38% -22%;--rw:2px;--rc:var(--ink);--rr:-18deg;--rbo:.5}
+.chap .pl>b{background:radial-gradient(circle at 34% 30%,#ffc2a8,#ff4b1f 48%,#a52807)}
 .chap h3{margin:0;font-size:clamp(22px,2vw,28px)}
 .chap p{color:var(--mute);margin:6px 0 0}
 .chap.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chap.dk p{color:#c4c4be}.chap.dk .pl::after{border-color:#fff}
+.chap.dk p{color:#c4c4be}.chap.dk .pl{--rc:#fff}
 .chap.or{background:var(--or);border-color:var(--or)}
-.chap.or p{color:#3a1407}.chap.or .pl{background:radial-gradient(circle at 34% 30%,#555,#0c0c0c 60%)}
+.chap.or p{color:#3a1407}.chap.or .pl>b{background:radial-gradient(circle at 34% 30%,#555,#0c0c0c 60%)}
 .ch-foot{display:flex;align-items:center;gap:20px;padding-bottom:28px}
 .ch-bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
 .ch-bar i{display:block;height:100%;width:0;background:var(--or)}
@@ -175,7 +175,7 @@ function riseFrame(t){
 }
 /* story chapters move sideways */
 const CH=[['2019','One desk','Moise starts the studio from a shared co-working desk in Kigali, with one fintech client and a borrowed monitor.'],['2020','First launch','Kora v1 ships. Savings circles move from paper ledgers to phones, and the first five-star reviews arrive.'],['2021','Crew of four','Brand, product and engineering under one roof for the first time. Weekly Friday user tests begin.'],['2022','Systems','Our first full design system ships, in Figma and in code, for a Series A team scaling fast.'],['2023','Going remote','Founders in Nairobi, Lagos and Lisbon start booking launches. Two hours of overlap becomes the rule.'],['2024','50th launch','Paperplane and Nyota go live in the same month. The studio moves into its own space on KG 7 Ave.'],['2025','Motion lab','Tobi joins and every launch gets its own film. The sites start to move.'],['2026','140 launches','Seven people, four launches at a time, booking into 2027. Still pitching it and building it.']];
-$('#chTrack').innerHTML=CH.map((c,i)=>{const s=46+i*16;return `<article class="chap ${i===CH.length-1?'or':i%3===1?'dk':''}"><b class="d">${c[0]}</b><div class="pl" style="width:${s}px;height:${s}px" aria-hidden="true"></div><div><h3 class="d">${c[1]}</h3><p>${c[2]}</p></div></article>`}).join('');
+$('#chTrack').innerHTML=CH.map((c,i)=>{const s=46+i*16;return `<article class="chap ${i===CH.length-1?'or':i%3===1?'dk':''}"><b class="d">${c[0]}</b><div class="pl orb" style="width:${s}px;height:${s}px" aria-hidden="true"><s class="rb"></s><b></b><s class="rf"></s></div><div><h3 class="d">${c[1]}</h3><p>${c[2]}</p></div></article>`}).join('');
 const chSec=$('#story'),chTrack=$('#chTrack');let chLast=-1;
 function chFrame(){
  if(reduce)return;

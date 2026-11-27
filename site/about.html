@@ -49,14 +49,14 @@
 .ch-track{flex:1;display:flex;align-items:center;gap:24px;padding:24px clamp(16px,5.3vw,80px);will-change:transform}
 .chap{flex:0 0 min(78vw,480px);height:min(56vh,480px);border-radius:28px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:12px;position:relative;overflow:hidden}
 .chap b.d{font-size:clamp(64px,8vw,120px);line-height:.8}
-.chap .pl{justify-self:center;align-self:center;position:relative;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffc2a8,#ff4b1f 48%,#a52807)}
-.chap .pl::after{content:"";position:absolute;inset:38% -22%;border:2px solid var(--ink);border-radius:50%;transform:rotate(-18deg)}
+.chap .pl{justify-self:center;align-self:center;--ri:38% -22%;--rw:2px;--rc:var(--ink);--rr:-18deg;--rbo:.5}
+.chap .pl>b{background:radial-gradient(circle at 34% 30%,#ffc2a8,#ff4b1f 48%,#a52807)}
 .chap h3{margin:0;font-size:clamp(22px,2vw,28px)}
 .chap p{color:var(--mute);margin:6px 0 0}
 .chap.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chap.dk p{color:#c4c4be}.chap.dk .pl::after{border-color:#fff}
+.chap.dk p{color:#c4c4be}.chap.dk .pl{--rc:#fff}
 .chap.or{background:var(--or);border-color:var(--or)}
-.chap.or p{color:#3a1407}.chap.or .pl{background:radial-gradient(circle at 34% 30%,#555,#0c0c0c 60%)}
+.chap.or p{color:#3a1407}.chap.or .pl>b{background:radial-gradient(circle at 34% 30%,#555,#0c0c0c 60%)}
 .ch-foot{display:flex;align-items:center;gap:20px;padding-bottom:28px}
 .ch-bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
 .ch-bar i{display:block;height:100%;width:0;background:var(--or)}
@@ -95,7 +95,7 @@
 </head>
 <body data-page="about">
 <nav class="nav" aria-label="Main">
- <a class="logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a>
+ <a class="logo" href="index.html" aria-label="Orbit Studio home"><i class="orb"><s class="rb"></s><b></b><s class="rf"></s></i>orbit<span>studio</span></a>
  <ul>
   <li><a href="work.html" data-nav="work">Work</a></li>
   <li><a href="about.html" data-nav="about">About</a></li>
@@ -172,7 +172,7 @@
 <section class="band band-cta" id="contact">
  <div class="wrap">
   <div class="cta" id="cta">
-   <div class="cta-sun" id="ctaSun" aria-hidden="true"></div>
+   <div class="cta-sun orb" id="ctaSun" aria-hidden="true"><s class="rb"></s><b></b><s class="rf"></s><i class="moon" id="ctaMoon"></i></div>
    <span class="label" style="background:#1a1a1a;border-color:#333;color:#fff">Start a project</span>
    <h2 class="d" style="margin-top:20px">Got something that needs to leave the ground?</h2>
    <p>Tell us what you're building. We reply within one working day with a time to talk.</p>
@@ -194,7 +194,7 @@
   </div>
  </div>
  <div class="wrap fgrid">
-  <div><a class="logo footer-logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
+  <div><a class="logo footer-logo" href="index.html" aria-label="Orbit Studio home"><i class="orb"><s class="rb"></s><b></b><s class="rf"></s></i>orbit<span>studio</span></a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
   <div><h4>Pages</h4><ul><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="studio.html">Studio</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   <div><h4>Services</h4><ul><li><a href="services.html#s-brand-identity">Brand</a></li><li><a href="services.html#s-product-design">Product</a></li><li><a href="services.html#s-launch-websites">Websites</a></li></ul></div>
   <div><h4>Elsewhere</h4><ul><li><a href="https://dribbble.com">Dribbble</a></li><li><a href="https://www.behance.net">Behance</a></li><li><a href="https://www.linkedin.com">LinkedIn</a></li></ul></div>
@@ -252,7 +252,7 @@ function riseFrame(t){
 }
 /* story chapters move sideways */
 const CH=[['2019','One desk','Moise starts the studio from a shared co-working desk in Kigali, with one fintech client and a borrowed monitor.'],['2020','First launch','Kora v1 ships. Savings circles move from paper ledgers to phones, and the first five-star reviews arrive.'],['2021','Crew of four','Brand, product and engineering under one roof for the first time. Weekly Friday user tests begin.'],['2022','Systems','Our first full design system ships, in Figma and in code, for a Series A team scaling fast.'],['2023','Going remote','Founders in Nairobi, Lagos and Lisbon start booking launches. Two hours of overlap becomes the rule.'],['2024','50th launch','Paperplane and Nyota go live in the same month. The studio moves into its own space on KG 7 Ave.'],['2025','Motion lab','Tobi joins and every launch gets its own film. The sites start to move.'],['2026','140 launches','Seven people, four launches at a time, booking into 2027. Still pitching it and building it.']];
-$('#chTrack').innerHTML=CH.map((c,i)=>{const s=46+i*16;return `<article class="chap ${i===CH.length-1?'or':i%3===1?'dk':''}"><b class="d">${c[0]}</b><div class="pl" style="width:${s}px;height:${s}px" aria-hidden="true"></div><div><h3 class="d">${c[1]}</h3><p>${c[2]}</p></div></article>`}).join('');
+$('#chTrack').innerHTML=CH.map((c,i)=>{const s=46+i*16;return `<article class="chap ${i===CH.length-1?'or':i%3===1?'dk':''}"><b class="d">${c[0]}</b><div class="pl orb" style="width:${s}px;height:${s}px" aria-hidden="true"><s class="rb"></s><b></b><s class="rf"></s></div><div><h3 class="d">${c[1]}</h3><p>${c[2]}</p></div></article>`}).join('');
 const chSec=$('#story'),chTrack=$('#chTrack');let chLast=-1;
 function chFrame(){
  if(reduce)return;

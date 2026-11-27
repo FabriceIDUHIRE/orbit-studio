@@ -137,6 +137,12 @@ if(spv&&slist){
 }
 
 /* contact card: sun follows the cursor, magnetic button, launch */
+/* a small moon rides the CTA sun's ring: behind the sun on the far side, in front on the near side */
+(()=>{const s=$('#ctaSun'),m=$('#ctaMoon');if(!s||!m)return;let th=reduce?1.2:0,vis=false,last=0;const R=-16*Math.PI/180;
+ const place=()=>{const W=s.clientWidth,a=.72*W,b=.1*W,x=a*Math.cos(th),y=b*Math.sin(th),X=x*Math.cos(R)-y*Math.sin(R),Y=x*Math.sin(R)+y*Math.cos(R),sc=.82+.18*Math.sin(th);m.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${sc.toFixed(3)})`;m.classList.toggle('back',Math.sin(th)<0)};
+ const loop=t=>{if(!vis)return;const dt=last?Math.min(64,t-last):16;last=t;th=(th+dt*.00042)%(Math.PI*2);place();requestAnimationFrame(loop)};
+ place();if(reduce)return;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=0;requestAnimationFrame(loop)}}).observe(s);
+})();
 const cta=$('#cta'),sun=$('#ctaSun'),mag=$('#mag'),sx0=innerWidth<700?.98:.78,sy0=innerWidth<700?.02:.25;let sunX=sx0,sunY=sy0,stX=sx0,stY=sy0;
 if(cta){
  cta.addEventListener('pointermove',e=>{const r=cta.getBoundingClientRect();stX=(e.clientX-r.left)/r.width;stY=(e.clientY-r.top)/r.height});
