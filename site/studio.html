@@ -34,8 +34,9 @@
 .mem:hover .in2,.mem:focus-visible .in2,.mem.flip .in2{transform:rotateY(180deg)}
 .face,.back{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .face{background:var(--card);border:1px solid var(--line)}
-.face .av{width:62%;aspect-ratio:1;border-radius:50%;align-self:center;margin-top:10%;display:grid;place-items:center;position:relative;font:800 clamp(28px,3.6vw,48px) var(--disp);font-stretch:125%;position:relative}
-.face .av::after{content:"";position:absolute;inset:38% -18%;border:2px solid var(--ink);border-radius:50%;transform:rotate(-18deg)}
+.face .avw{width:62%;aspect-ratio:1;align-self:center;margin-top:10%;--ri:38% -18%;--rw:2px;--rc:var(--ink);--rr:-18deg;--rbo:.5}
+.face .avw>.rf{box-shadow:0 0 0 1.5px rgba(255,255,255,.85),inset 0 0 0 1.5px rgba(255,255,255,.85)}
+.face .av{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font:800 clamp(28px,3.6vw,48px) var(--disp);font-stretch:125%}
 .face b{font:800 20px var(--disp);font-stretch:120%;text-transform:uppercase;display:block}
 .face span{color:var(--mute);font-size:14px}
 .back{transform:rotateY(180deg);background:var(--ink);color:#fff}
@@ -155,7 +156,7 @@
 {
 
 const notes=[['Moise K.','Founder, strategy','Currently obsessed with','one-sentence positioning statements','12 years, ex-agency'],['Ama M.','Brand lead','Currently obsessed with','hand-drawn wordmarks','Type nerd'],['Nadia U.','Engineering','Currently obsessed with','sub-second page loads','Next.js, Webflow'],['Tobi O.','Motion & 3D','Currently obsessed with','springs that feel physical','Blender, Rive'],['Jean K.','Product design','Currently obsessed with','onboarding under 60 seconds','Ex-fintech'],['Liza I.','Research','Currently obsessed with','talking to users on Fridays','40+ interviews a month'],['Eric H.','Web','Currently obsessed with','scroll-driven storytelling','GSAP, Three.js']];
-$('#team').innerHTML=CREW.map((c,i)=>`<button class="mem" type="button" data-rv="${i%4+1}" aria-label="${notes[i][0]}, ${notes[i][1]}"><div class="in2"><div class="face"><div class="av" style="background:${c[3]};color:${c[4]};${c[3]==='#ffffff'?'border:1px solid rgba(12,12,12,.15)':''}">${PROFILE}</div><div><b>${notes[i][0]}</b><span>${notes[i][1]}</span></div></div><div class="back"><small>${notes[i][2]}</small><p>${notes[i][3]}</p><span>${notes[i][4]}</span></div></div></button>`).join('')+`<a class="mem join" href="contact.html" data-rv="4"><div class="in2"><div class="face"><b class="d">Seat 8 is open</b><span style="color:#3a1407">Join the crew →</span></div><div class="back"><small>We're hiring</small><p>Motion designer, full-time</p><span>Kigali or remote</span></div></div></a>`;
+$('#team').innerHTML=CREW.map((c,i)=>`<button class="mem" type="button" data-rv="${i%4+1}" aria-label="${notes[i][0]}, ${notes[i][1]}"><div class="in2"><div class="face"><div class="avw orb"><s class="rb"></s><div class="av" style="background:${c[3]};color:${c[4]};${c[3]==='#ffffff'?'border:1px solid rgba(12,12,12,.15)':''}">${PROFILE}</div><s class="rf"></s></div><div><b>${notes[i][0]}</b><span>${notes[i][1]}</span></div></div><div class="back"><small>${notes[i][2]}</small><p>${notes[i][3]}</p><span>${notes[i][4]}</span></div></div></button>`).join('')+`<a class="mem join" href="contact.html" data-rv="4"><div class="in2"><div class="face"><b class="d">Seat 8 is open</b><span style="color:#3a1407">Join the crew →</span></div><div class="back"><small>We're hiring</small><p>Motion designer, full-time</p><span>Kigali or remote</span></div></div></a>`;
 $$('#team [data-rv]').forEach(el=>rio.observe(el));
 $$('.mem').forEach(m=>m.addEventListener('click',e=>{if(m.tagName==='BUTTON')m.classList.toggle('flip')}));
 
