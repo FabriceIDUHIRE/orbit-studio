@@ -288,6 +288,7 @@ CONTACT_BODY = r'''
     <fieldset class="step on" data-step="0">
      <legend class="d">What do you need?</legend><p class="hintp">Pick as many as you like.</p>
      <div class="opts" data-multi="need"></div>
+     <label class="other-in" id="otherWrap" for="bo" hidden><span>Tell us in a few words</span><input id="bo" maxlength="140" placeholder="e.g. a booking app for our clinic" autocomplete="off"></label>
     </fieldset>
     <fieldset class="step" data-step="1">
      <legend class="d">Budget and timing</legend>
@@ -373,6 +374,15 @@ legend{font-size:clamp(30px,3.4vw,46px);padding:0;margin-bottom:8px;position:rel
 .opt:hover{border-color:#fff}
 .opt[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--ink);transform:translateY(-2px)}
 .fields{display:grid;gap:12px;margin-top:8px}
+.opt.other{border-style:dashed}
+.opt.other::before{content:"+";font-size:18px;line-height:1;transition:transform .3s}
+.opt.other[aria-pressed=true]{border-style:solid}
+.opt.other[aria-pressed=true]::before{transform:rotate(45deg)}
+.other-in{display:grid;gap:6px;margin-top:16px;font-size:14px;color:#d9d9d3;animation:otherIn .35s cubic-bezier(.2,.8,.2,1)}
+.other-in[hidden]{display:none}
+.other-in input{font:16px var(--text);color:#fff;background:#1a1a1a;border:1.5px solid #444;border-radius:14px;padding:14px 16px}
+.other-in input:focus{border-color:var(--or);outline:none}
+@keyframes otherIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .fields label{display:grid;gap:6px;font-size:14px;color:#d9d9d3}
 .fields input,.fields textarea{font:16px var(--text);color:#fff;background:#1a1a1a;border:1.5px solid #444;border-radius:14px;padding:14px 16px;resize:vertical}
 .fields input:focus,.fields textarea:focus{border-color:var(--or);outline:none}
@@ -420,24 +430,29 @@ legend{font-size:clamp(30px,3.4vw,46px);padding:0;margin-bottom:8px;position:rel
 }
 '''
 CONTACT_JS = r'''
-const OPTS={need:['Brand identity','Product design','Website','Design system','Motion & 3D','Pitch deck'],budget:['$8–15k','$15–30k','$30–60k','$60k+'],when:['ASAP','1–2 months','3+ months','Not sure']};
+const OPTS={need:['Brand identity','Product design','Website','Design system','Motion & 3D','Pitch deck','Other'],budget:['$8–15k','$15–30k','$30–60k','$60k+'],when:['ASAP','1–2 months','3+ months','Not sure']};
 $$('.opts').forEach(o=>{const k=o.dataset.multi||o.dataset.single;o.innerHTML=OPTS[k].map(v=>`<button type="button" class="opt" aria-pressed="false">${v}</button>`).join('');o.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(o.dataset.single)o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));else b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));$('#berr').textContent=''})});
+/* "Other": open-ended option with its own short text box */
+const otherBtn=[...$$('[data-multi="need"] .opt')].find(b=>b.textContent==='Other'),otherWrap=$('#otherWrap'),otherIn=$('#bo');
+if(otherBtn){otherBtn.classList.add('other');otherBtn.addEventListener('click',()=>requestAnimationFrame(()=>{const on=otherBtn.getAttribute('aria-pressed')==='true';otherWrap.hidden=!on;if(on)otherIn.focus();else otherIn.value=''}))}
+if(otherIn)otherIn.addEventListener('input',()=>{if(otherIn.value.trim())$('#berr').textContent=''});
+const needList=()=>picked('need').map(v=>v==='Other'?(otherIn.value.trim()||'something else'):v);
 const steps=$$('.step'),dots=$$('.steps i'),bars=$$('.steps b u');let st=0;
 const picked=k=>[...document.querySelectorAll(`[data-${k==='need'?'multi':'single'}="${k}"] .opt[aria-pressed=true]`)].map(b=>b.textContent);
 function show(n){st=n;steps.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));bars.forEach((b,i)=>b.classList.toggle('on',i<n));$('#bback').disabled=n===0;$('#bnext').textContent=n===2?'Send brief ↗':'Next';$('#berr').textContent='';const f=steps[n].querySelector('legend');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
 $('#bback').onclick=()=>show(Math.max(0,st-1));
 $('#bform').addEventListener('submit',e=>{
  e.preventDefault();const err=$('#berr');
- if(st===0){if(!picked('need').length){err.textContent='Pick at least one thing you need.';return}show(1);return}
+ if(st===0){if(!picked('need').length){err.textContent='Pick at least one thing you need.';return}if(picked('need').includes('Other')&&!otherIn.value.trim()){err.textContent='Tell us a little about what you need.';otherIn.focus();return}show(1);return}
  if(st===1){if(!picked('budget').length||!picked('when').length){err.textContent='Choose a budget and a timing.';return}show(2);return}
  const nm=$('#bn').value.trim(),em=$('#be').value.trim();
  if(!nm){err.textContent='Tell us your name.';$('#bn').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Enter a valid work email.';$('#be').focus();return}
  steps.forEach(s=>s.classList.remove('on'));$('#bnav').hidden=true;err.textContent='';dots.forEach(d=>d.classList.add('on'));bars.forEach(b=>b.classList.add('on'));
- const sum=$('#sum');sum.textContent=`Thanks ${nm}. ${picked('need').join(', ')}, ${picked('budget')[0]}, live ${picked('when')[0].toLowerCase()}. We'd reply to ${em}.`;
+ const sum=$('#sum');sum.textContent=`Thanks ${nm}. ${needList().join(', ')}, ${picked('budget')[0]}, live ${picked('when')[0].toLowerCase()}. We'd reply to ${em}.`;
  $('#done').hidden=false;
 });
-$('#again').onclick=()=>{$('#done').hidden=true;$('#bnav').hidden=false;$$('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('#bform').reset();show(0)};
+$('#again').onclick=()=>{$('#done').hidden=true;$('#bnav').hidden=false;$$('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('#bform').reset();if(otherWrap)otherWrap.hidden=true;show(0)};
 
 /* what happens next: a planet travels the orbit line as you scroll */
 (()=>{const sec=$('#next');if(!sec)return;const track=$('#nxTrack'),path=$('#nxPath'),dot=$('#nxDot'),steps=$$('.nx-step'),nodes=$$('.nx-node'),list=$('#nxSteps');
