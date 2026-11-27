@@ -92,8 +92,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .vis{position:absolute;inset:0;display:none;padding:20px}
 .vis.on{display:block}
 .vis small{position:absolute;left:18px;bottom:14px;font:600 12px var(--text);color:var(--mute)}
-.v-brand .lg{position:absolute;left:50%;top:44%;width:96px;height:96px;margin:-48px;border-radius:50%;background:var(--or);animation:morph 3s ease-in-out infinite}
-.v-brand .lg::after{content:"";position:absolute;inset:38% -26%;border:3px solid var(--ink);border-radius:50%;animation:spin 3s linear infinite}
+.v-brand .lg{position:absolute;left:50%;top:44%;width:96px;height:96px;margin:-48px;--ri:38% -26%;--rw:3px;--rc:var(--ink);--rr:-16deg;--rbo:.5}
+.v-brand .lg>b{background:var(--or);animation:morph 3s ease-in-out infinite}
+.v-brand .lg>s{animation:rock 3s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-8deg)}}
 @keyframes morph{0%,100%{border-radius:50%}50%{border-radius:24px;transform:rotate(45deg) scale(.85)}}
 .v-product .ph{position:absolute;left:50%;top:16px;width:104px;height:200px;margin-left:-52px;border:5px solid var(--ink);border-radius:20px;overflow:hidden}
 .v-product .ph div{animation:feed 3.2s linear infinite}
