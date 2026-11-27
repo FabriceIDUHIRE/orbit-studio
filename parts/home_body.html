@@ -1,0 +1,161 @@
+
+
+<nav class="nav" aria-label="Main">
+ <a class="logo" href="#top"><i></i>perihelion</a>
+ <ul>
+  <li><a href="#about">Studio</a></li>
+  <li><a href="#process">Process</a></li>
+  <li><a href="#services">Services</a></li>
+  <li><a href="#launches" data-launches>Launches</a></li>
+  <li><a href="#voices">Founders</a></li>
+ </ul>
+ <a class="btn" href="#contact">Start a project</a>
+</nav>
+
+<section class="flight" id="top" aria-label="Perihelion: our launches">
+ <div class="fl-stick" id="flStick">
+  <div class="space" id="space" aria-hidden="false">
+   <canvas id="stars" aria-hidden="true"></canvas>
+   <svg class="lay ring back" id="ringBack" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="380"/><ellipse cx="500" cy="500" rx="480" ry="150" transform="rotate(-14 500 500)"/></svg>
+   <div class="lay planet" id="planet" aria-hidden="true"></div>
+   <svg class="lay ring front" id="ringFront" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M20 500 A480 150 0 0 0 980 500" transform="rotate(-14 500 500)"/></svg>
+   <div id="fcards"></div>
+   <div class="fcap" id="fcap"><i></i>Click to open</div>
+  </div>
+  <div class="hero-ui" id="heroUI">
+   <div class="grid-bg"></div>
+   <div class="wrap hero-main">
+    <div class="hero-copy">
+     <span class="label">Booking launches for Q1 2027</span>
+     <h1 class="d"><span><b>We launch</b></span><span><b>startups</b></span><span><b>into orbit</b></span></h1>
+    </div>
+    <div class="slot" id="slot"></div>
+    <a class="badge" href="#launches" data-launches aria-label="See our launches">
+     <span class="arr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0c0c0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+    </a>
+   </div>
+   <div class="wrap hero-foot">
+    <div>
+     <p>Perihelion is a brand, product and web studio for founders between seed and Series B. We find the story, design the product and ship the site in weeks, not quarters.</p>
+     <div class="ctas"><a class="btn or" href="#contact">Start a project</a><a class="btn ghost" href="#launches" data-launches>See our launches</a></div>
+    </div>
+    <dl class="stats">
+     <div><dt>launches since 2019</dt><dd class="d">140+</dd></div>
+     <div><dt>from kickoff to live, on average</dt><dd class="d">6 wks</dd></div>
+     <div><dt>raised by founders we've worked with</dt><dd class="d">$410M</dd></div>
+    </dl>
+   </div>
+  </div>
+  <p class="hint" id="hint">Keep scrolling to fly. Stop to look around.</p>
+  <div class="hud" id="hud">
+   <div class="hud-l"><b class="d" id="hNum">01</b><span class="of" id="hOf">/ 08</span><div class="hud-n"><strong id="hName">Kora</strong><span id="hMeta">Fintech · 2026</span></div></div>
+   <div class="hud-bar"><i id="hBar"></i></div>
+   <button class="skip" id="skip" type="button">Skip to studio ↓</button>
+  </div>
+ </div>
+</section>
+<section class="band fallback" id="fallback" aria-label="Selected launches"><div class="wrap"><span class="label">Selected launches</span><h2 class="d">Eight launches we're proud of</h2><div class="fb-grid" id="fbGrid"></div></div></section>
+
+<section class="studio" id="about">
+ <div class="wrap">
+  <span class="label">The studio</span>
+  <p class="manifesto" id="manifesto">We are <span class="inl faces" aria-hidden="true"><i style="background:#ff4b1f"></i><i style="background:#0c0c0c"></i><i style="background:#ffb29a"></i></span> seven designers and engineers who only launch startups between seed and Series B. The people who pitch the work do the work. Strategy, brand, product and code in one room <span class="inl sun" aria-hidden="true"></span> on one timeline, with you in the Slack channel <span class="inl chat" aria-hidden="true"><b></b>online</span></p>
+  <div class="studio-grid">
+   <div class="crew" id="crew" aria-label="The crew. Hover a planet to meet them."></div>
+   <div class="nums">
+    <div class="num dk"><b class="d" data-count="140" data-suffix="+">0</b><p>launches since 2019, from first pitch deck to Series B rebrand</p></div>
+    <div class="num or"><b class="d" data-count="6" data-suffix=" wks">0</b><p>average from kickoff to a live product or site</p></div>
+    <div class="num"><b class="d" data-count="3.2" data-dec="1" data-suffix="×">0</b><p>average lift in sign-up conversion after a relaunch</p></div>
+    <div class="num"><b class="d" data-count="0">0</b><p>account managers. You talk to the people doing the work.</p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="22" fill="#ff4b1f"/><ellipse cx="60" cy="60" rx="46" ry="14" fill="none" stroke="#0c0c0c" stroke-width="1.5" transform="rotate(-18 60 60)"/></svg></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="proc" id="process">
+ <div class="proc-sticky">
+  <div class="wrap proc-head">
+   <div><span class="label">How we work</span><h2 class="d">Four steps from idea to liftoff</h2></div>
+   <p class="lead">Keep scrolling. Every launch follows the same flight plan, tuned to your stage and your runway.</p>
+  </div>
+  <div class="stage" id="stage">
+   <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs><mask id="trailMask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="700"><path id="trailReveal" d="M130 350 C 200 200, 300 140, 370 140 S 560 370, 630 370 S 800 150, 860 150 S 980 420, 900 530" fill="none" stroke="#fff" stroke-width="30" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs>
+    <path class="trail" mask="url(#trailMask)" d="M130 350 C 200 200, 300 140, 370 140 S 560 370, 630 370 S 800 150, 860 150 S 980 420, 900 530"/>
+   </svg>
+   <article class="pc c1"><span class="pin"></span><span class="no">/01</span><h3 class="d">Discover</h3><p>Founder interviews, user calls and a teardown of everyone you compete with. We leave with one sentence that explains you.</p><div class="chips"><span>Research</span><span>Positioning</span></div></article>
+   <article class="pc c2"><span class="pin"></span><span class="no">/02</span><h3 class="d">Define</h3><p>Name, story and a launch scope we both sign. We agree on what ships first and what can wait.</p><div class="chips"><span>Strategy</span><span>Scope</span></div></article>
+   <article class="pc c3"><span class="pin"></span><span class="no">/03</span><h3 class="d">Design</h3><p>Brand, product and site designed together in weekly sprints, with prototypes you can put in front of users.</p><div class="chips"><span>Brand</span><span>UI/UX</span></div></article>
+   <article class="pc c4"><span class="pin"></span><span class="no">/04</span><h3 class="d">Launch</h3><p>We build, test and ship, then stay for the first 30 days to tune whatever the numbers say.</p><div class="chips"><span>Build</span><span>Go live</span></div></article>
+   <div class="ready" id="ready">Ready for liftoff <i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0c0c0c" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i></div>
+  </div>
+ </div>
+</section>
+<section class="band dark" id="services">
+ <div class="wrap">
+  <div class="svc-head">
+   <div><span class="label">What we do</span><h2 class="d">We design momentum, not just impressions</h2></div>
+   <p class="lead">Pick one service or the whole launch. Hover a row for a preview, click it for the full details.</p>
+  </div>
+  <ol class="slist" id="slist"></ol>
+ </div>
+</section>
+<div class="spv" id="spv" aria-hidden="true">
+ <div class="vis v-brand"><div class="lg"></div><small>Brand identity</small></div>
+ <div class="vis v-product"><div class="ph"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><small>Product design</small></div>
+ <div class="vis v-web"><div class="br"><b></b><b></b><em></em></div><small>Launch websites</small></div>
+ <div class="vis v-system"><div class="gd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Design systems</small></div>
+ <div class="vis v-motion"><svg viewBox="0 0 300 220"><path d="M39 161 Q 69 30 99 161 Q 129 30 159 161 Q 189 70 219 161 Q 249 110 279 161" fill="none" stroke="#0c0c0c" stroke-dasharray="3 5"/></svg><div class="bl"></div><small>Motion &amp; 3D</small></div>
+ <div class="vis v-pitch"><div class="bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:100%"></i></div><small>Pitch &amp; story</small></div>
+</div>
+<section class="band tx" id="voices">
+ <div class="wrap">
+  <span class="label">Founders</span>
+  <h2 class="d">Incoming transmissions from launch day</h2>
+  <div class="tx-grid">
+   <div class="tx-list" role="tablist" aria-label="Founders" id="txList"></div>
+   <div class="tx-scr" role="tabpanel" id="txPanel" aria-live="polite">
+    <div class="tx-top"><b>Receiving</b><span id="txMeta">Kigali · 2026</span></div>
+    <p class="tx-q" id="txQ"></p>
+    <div class="wave" id="wave"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band" id="contact">
+ <div class="wrap">
+  <div class="cta" id="cta">
+   <div class="cta-sun" id="ctaSun" aria-hidden="true"></div>
+   <span class="label" style="background:#1a1a1a;border-color:#333;color:#fff">Start a project</span>
+   <h2 class="d" style="margin-top:20px">Got something that needs to leave the ground?</h2>
+   <p>Tell us what you're building. We reply within one working day with a time to talk.</p>
+   <form id="form" novalidate>
+    <label for="email">Work email</label>
+    <div class="frow"><input id="email" type="email" autocomplete="email" placeholder="you@startup.com" required><button class="btn or mag" id="mag" type="submit">Launch it ↗</button></div>
+    <p id="fmsg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+<footer>
+ <div class="wrap ftop">
+  <a class="fcall d" href="#contact"><span>Ready when</span><span>you are →</span></a>
+  <div class="fside">
+   <div class="clock"><i></i><div><b id="clock">--:--</b><br>in Kigali. We're online.</div></div>
+   <a class="fmail" href="mailto:hello@perihelion.studio">hello@perihelion.studio</a>
+  </div>
+ </div>
+ <div class="wrap fgrid">
+  <div><a class="logo footer-logo" href="#top"><i></i>perihelion</a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
+  <div><h4>Studio</h4><ul><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#voices">Founders</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="#services">Brand</a></li><li><a href="#services">Product</a></li><li><a href="#services">Websites</a></li></ul></div>
+  <div><h4>Elsewhere</h4><ul><li><a href="https://dribbble.com">Dribbble</a></li><li><a href="https://www.behance.net">Behance</a></li><li><a href="https://www.linkedin.com">LinkedIn</a></li></ul></div>
+ </div>
+ <div class="wrap fnote"><span>© 2026 Perihelion Studio</span><span>Perihelion is a fictional studio. Every name, project, quote and number here is sample content.</span></div>
+</footer>
+
+
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="case-bg"></div>
+ <div class="sheet" id="sheet"><div class="case-in" id="caseIn"></div></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><span>Open</span></div>

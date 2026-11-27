@@ -1,0 +1,4 @@
+/* crew planets */
+const crew=[['MK','Moise K.','Founder, strategy','#ff4b1f','#0c0c0c'],['AM','Ama M.','Brand lead','#0c0c0c','#fff'],['NU','Nadia U.','Engineering','#ffb29a','#0c0c0c'],['TO','Tobi O.','Motion & 3D','#e4e4df','#0c0c0c'],['JK','Jean K.','Product design','#ffffff','#0c0c0c'],['LI','Liza I.','Research','#ff4b1f','#0c0c0c'],['EH','Eric H.','Web','#0c0c0c','#fff']];
+const tr=(cls,list,off)=>`<div class="track ${cls}">${list.map((c,i)=>{const a=off+i*2*Math.PI/list.length;return `<button class="mate" type="button" style="left:${50+50*Math.cos(a)}%;top:${50+50*Math.sin(a)}%;background:${c[3]};color:${c[4]}">${c[0]}<em><strong>${c[1]}</strong>${c[2]}</em></button>`}).join('')}</div>`;
+$('#crew').innerHTML=tr('t2',crew.slice(3),.4)+tr('t1',crew.slice(0,3),-1.2)+`<div class="core"><div><b class="d">7</b><span>people, one crew</span></div></div>`;

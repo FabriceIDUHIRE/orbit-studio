@@ -1,0 +1,46 @@
+<section class="flight" id="top" aria-label="Orbit: our launches">
+ <div class="fl-stick" id="flStick">
+  <div class="space" id="space" aria-hidden="false">
+   <canvas id="stars" aria-hidden="true"></canvas>
+   <svg class="lay ring back" id="ringBack" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="380"/><ellipse cx="500" cy="500" rx="480" ry="150" transform="rotate(-14 500 500)"/></svg>
+   <div class="lay planet" id="planet" aria-hidden="true"></div>
+   <svg class="lay ring front" id="ringFront" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M20 500 A480 150 0 0 0 980 500" transform="rotate(-14 500 500)"/></svg>
+   <div id="fcards"></div>
+   <div class="fcap" id="fcap"><i></i>Click to open</div>
+  </div>
+  <div class="hero-ui" id="heroUI">
+   <div class="grid-bg"></div>
+   <div class="wrap hero-main">
+    <div class="hero-copy">
+     <span class="label">Booking launches for Q1 2027</span>
+     <h1 class="d"><span><b>We launch</b></span><span><b>startups</b></span><span><b>into orbit</b></span></h1>
+    </div>
+    <div class="slot" id="slot"></div>
+    <a class="badge" href="#launches" data-launches aria-label="See our launches">
+     <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#circ">Scroll to launch · Scroll to launch ·</textPath></text></svg>
+     <span class="arr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0c0c0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+    </a>
+   </div>
+   <div class="wrap hero-foot">
+    <div>
+     <p>Orbit is a brand, product and web studio for founders between seed and Series B. We find the story, design the product and ship the site in weeks, not quarters.</p>
+     <div class="ctas"><a class="btn or" href="#contact">Start a project</a><a class="btn ghost" href="#launches" data-launches>See our launches</a></div>
+    </div>
+    <dl class="stats">
+     <div><dt>launches since 2019</dt><dd class="d">140+</dd></div>
+     <div><dt>from kickoff to live, on average</dt><dd class="d">6 wks</dd></div>
+     <div><dt>raised by founders we've worked with</dt><dd class="d">$410M</dd></div>
+    </dl>
+   </div>
+  </div>
+  <p class="hint" id="hint">Keep scrolling to fly. Stop to look around.</p>
+  <div class="hud" id="hud">
+   <div class="hud-l"><b class="d" id="hNum">01</b><span class="of" id="hOf">/ 08</span><div class="hud-n"><strong id="hName">Kora</strong><span id="hMeta">Fintech · 2026</span></div></div>
+   <div class="hud-bar"><i id="hBar"></i></div>
+   <button class="skip" id="skip" type="button">Skip to studio ↓</button>
+  </div>
+  <div class="glow" id="glow"></div>
+  <div class="fade" id="fade"></div>
+ </div>
+</section>
+<section class="band fallback" id="fallback" aria-label="Selected launches"><div class="wrap"><span class="label">Selected launches</span><h2 class="d">Eight launches we're proud of</h2><div class="fb-grid" id="fbGrid"></div></div></section>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Studio · Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.svc-hero h1{max-width:none}
+.rot-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:30px}
+.rot{font:600 clamp(26px,3.2vw,44px)/1.1 var(--disp);font-stretch:112%;margin:0;display:flex;gap:.3em;align-items:baseline;flex-wrap:wrap}
+.rw{display:inline-block;position:relative;height:1.15em;overflow:hidden;vertical-align:bottom;background:var(--or);border-radius:12px;padding:0 .3em;min-width:5.4em}
+.rw b{display:block;font-weight:800;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .5s}
+.rot-row .lead{margin:0;max-width:40ch}
+.sdet{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);padding-block:clamp(40px,6vw,80px) clamp(64px,9vw,120px)}
+.snav{position:sticky;top:110px;align-self:start}
+.snav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-left:1px solid var(--line)}
+.snav a{display:flex;align-items:center;gap:12px;padding:12px 18px;text-decoration:none;font:800 clamp(18px,1.6vw,22px) var(--disp);font-stretch:118%;text-transform:uppercase;color:#9d9d97;position:relative;transition:color .3s}
+.snav a::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--or);transform:scaleY(0);transition:transform .35s}
+.snav a.on{color:var(--ink)}
+.snav a.on::before{transform:scaleY(1)}
+.spanels{display:grid;gap:clamp(64px,10vw,140px)}
+.spanel{scroll-margin-top:110px}
+.spanel .pv{position:relative;height:clamp(240px,30vw,360px);border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.spanel .pv .vis{transform:scale(1.4);transform-origin:50% 45%}
+.spanel h2{font-size:clamp(36px,5vw,72px);margin:28px 0 14px}
+.spanel>p{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:52ch}
+.spanel .chips{margin-top:20px}
+.spanel .chips span{border-color:var(--line);color:var(--ink);background:var(--card)}
+.sfacts{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.sfacts b{display:block;font:800 22px var(--disp);font-stretch:115%}
+.sfacts span{color:var(--mute)}
+@media(max-width:860px){.snav li{flex:none}.sdet{grid-template-columns:minmax(0,1fr)}.snav{position:sticky;top:76px;z-index:5;background:var(--bg);margin-inline:-16px;padding:8px 16px}.snav ol{display:flex;overflow-x:auto;border-left:0;gap:6px}.snav a{white-space:nowrap;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line)}.snav a::before{display:none}.snav a.on{background:var(--ink);color:#fff}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:clamp(40px,5vw,64px)}
+.plan{position:relative;border-radius:28px;border:1px solid #2c2c2c;padding:30px;display:flex;flex-direction:column;gap:12px}
+.plan h3{font-size:clamp(20px,1.9vw,26px);margin:0;padding-right:4px}
+.pr{margin:8px 0 0;display:flex;align-items:baseline;gap:6px;color:#bdbdb6}
+.pr b{font-size:clamp(52px,6vw,80px);line-height:.9;color:#fff}
+.du{color:#bdbdb6;margin:0}
+.plan ul{list-style:none;margin:12px 0 24px;padding:0;display:grid;gap:10px;color:#e4e4de}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%230c0c0c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.btn.ghost.light{color:#fff;border-color:#fff}
+.btn.ghost.light:hover{background:#fff;color:var(--ink)}
+.plan.hot{background:var(--or);border-color:var(--or);color:var(--ink);transform:translateY(-16px)}
+.plan.hot .pr,.plan.hot .du,.plan.hot ul{color:#3a1407}
+.plan.hot .pr b{color:var(--ink)}
+.plan.hot li::before{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23ff4b1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.badge2{position:absolute;top:-14px;right:24px;box-shadow:0 0 0 4px var(--ink);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan.hot{transform:none}}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:800 clamp(18px,1.8vw,24px) var(--disp);font-stretch:112%;text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;transition:transform .35s,background .3s,color .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:#fff}
+.faq details p{margin:0 0 24px;color:var(--mute);font-size:17px;max-width:56ch}
+@media(max-width:860px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body data-page="services">
+<nav class="nav" aria-label="Main">
+ <a class="logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a>
+ <ul>
+  <li><a href="work.html" data-nav="work">Work</a></li>
+  <li><a href="about.html" data-nav="about">About</a></li>
+  <li><a href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a href="services.html" data-nav="services">Services</a></li>
+  <li><a href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="nav-r"><a class="btn" href="contact.html">Start a project</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button></div>
+</nav>
+<div class="menu" id="menu" hidden>
+ <ul>
+  <li><a class="big d" href="index.html" data-nav="home">Home</a></li>
+  <li><a class="big d" href="work.html" data-nav="work">Work</a></li>
+  <li><a class="big d" href="about.html" data-nav="about">About</a></li>
+  <li><a class="big d" href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a class="big d" href="services.html" data-nav="services">Services</a></li>
+  <li><a class="big d" href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="menu-f"><span>hello@orbit.studio</span><span><b data-clock>--:--</b> in Kigali</span></div>
+</div>
+<main>
+
+<header class="phero svc-hero">
+ <div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a><span>/</span><span>Services</span></div>
+  <h1 class="d"><span><b>Everything</b></span><span><b>a launch needs</b></span></h1>
+  <div class="rot-row"><p class="rot" aria-live="off">We design <span class="rw" id="rw"><b>brands</b></span></p><p class="lead">Six services, one crew. Take one, or let us run the whole launch from naming to the live site.</p></div>
+ </div>
+</header>
+<section class="wrap sdet" id="sdet">
+ <nav class="snav" aria-label="Services"><ol id="snav"></ol></nav>
+ <div class="spanels" id="spanels"></div>
+</section>
+<section class="band dark" id="plans">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="label">Ways to work with us</span><h2 class="d">Pick your launch window</h2></div><p class="lead">Fixed scope, fixed price, fixed date. Prices are starting points in USD.</p></div>
+  <div class="plans">
+   <article class="plan" data-rv><h3 class="d">Brand kickstart</h3><p class="pr"><span>from</span> <b class="d">$8k</b></p><p class="du">3 weeks</p><ul><li>Naming or name check</li><li>Logo and visual identity</li><li>Brand guidelines</li><li>Launch social kit</li></ul><a class="btn ghost light" href="contact.html">Start a kickstart</a></article>
+   <article class="plan hot" data-rv="2"><span class="badge2">Most chosen</span><h3 class="d">Launch sprint</h3><p class="pr"><span>from</span> <b class="d">$18k</b></p><p class="du">6 weeks</p><ul><li>Everything in Brand kickstart</li><li>Marketing website, built and live</li><li>Core product screens</li><li>30 days of tuning after launch</li></ul><a class="btn" href="contact.html">Book a sprint</a></article>
+   <article class="plan" data-rv="3"><h3 class="d">Product partner</h3><p class="pr"><span>from</span> <b class="d">$9k</b><span>/mo</span></p><p class="du">3 month minimum</p><ul><li>Dedicated designer and engineer</li><li>Weekly releases</li><li>Design system upkeep</li><li>Monthly research sessions</li></ul><a class="btn ghost light" href="contact.html">Talk partnership</a></article>
+  </div>
+ </div>
+</section>
+<section class="band" id="faq">
+ <div class="wrap faq-grid">
+  <div><span class="label">Questions</span><h2 class="d">Before you ask</h2><p class="lead">Anything else, write to us and a real person answers within a working day.</p></div>
+  <div class="faq" id="faqList"></div>
+ </div>
+</section>
+<section class="band band-cta" id="contact">
+ <div class="wrap">
+  <div class="cta" id="cta">
+   <div class="cta-sun" id="ctaSun" aria-hidden="true"></div>
+   <span class="label" style="background:#1a1a1a;border-color:#333;color:#fff">Start a project</span>
+   <h2 class="d" style="margin-top:20px">Got something that needs to leave the ground?</h2>
+   <p>Tell us what you're building. We reply within one working day with a time to talk.</p>
+   <form id="form" novalidate>
+    <label for="email">Work email</label>
+    <div class="frow"><input id="email" type="email" autocomplete="email" placeholder="you@startup.com" required><button class="btn or mag" id="mag" type="submit">Launch it ↗</button></div>
+    <p id="fmsg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap ftop">
+  <a class="fcall d" href="contact.html"><span>Ready when</span><span>you are →</span></a>
+  <div class="fside">
+   <div class="clock"><i></i><div><b data-clock>--:--</b><br>in Kigali. We're online.</div></div>
+   <a class="fmail" href="mailto:hello@orbit.studio">hello@orbit.studio</a>
+  </div>
+ </div>
+ <div class="wrap fgrid">
+  <div><a class="logo footer-logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
+  <div><h4>Pages</h4><ul><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="studio.html">Studio</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="services.html#s-brand-identity">Brand</a></li><li><a href="services.html#s-product-design">Product</a></li><li><a href="services.html#s-launch-websites">Websites</a></li></ul></div>
+  <div><h4>Elsewhere</h4><ul><li><a href="https://dribbble.com">Dribbble</a></li><li><a href="https://www.behance.net">Behance</a></li><li><a href="https://www.linkedin.com">LinkedIn</a></li></ul></div>
+ </div>
+ <div class="wrap fnote"><span>© 2026 Orbit Studio</span><span>Orbit Studio is a fictional company. Every name, project, quote and number here is sample content.</span></div>
+</footer>
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="case-bg"></div>
+ <div class="sheet" id="sheet"><div class="case-in" id="caseIn"></div></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><span>Open</span></div>
+<div class="pt" id="pt" aria-hidden="true"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+
+const FACTS=[['3 weeks','typical timeline'],['6–10 weeks','typical timeline'],['4–6 weeks','typical timeline'],['4 weeks','first release'],['2–5 weeks','per film'],['2 weeks','deck to demo day']];
+const sid=i=>'s-'+SV[i][0].toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,'');
+$('#snav').innerHTML=SV.map((s,i)=>`<li><a href="#${sid(i)}" data-s="${i}">${s[0]}</a></li>`).join('');
+$('#spanels').innerHTML=SV.map((s,i)=>`<article class="spanel" id="${sid(i)}" data-s="${i}"><div class="pv" aria-hidden="true">${ORB.visHTML(i,false)}</div><h2 class="d">${s[0]}</h2><p>${s[2]}</p><div class="chips">${s[3].map(c=>`<span>${c}</span>`).join('')}</div><div class="sfacts"><div><b>${FACTS[i][0]}</b><span>${FACTS[i][1]}</span></div><div><b>${s[1]}</b><span>tools and outputs</span></div></div></article>`).join('');
+$$('#snav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('#'+a.getAttribute('href').slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+const navLinks=$$('#snav a');
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.dataset.s));const on=navLinks[+e.target.dataset.s];if(innerWidth<860)on.scrollIntoView({block:'nearest',inline:'center'})}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('.spanel').forEach(p=>sio.observe(p));
+const words=['brands','products','websites','systems','films','decks'];let wi=0;const rw=$('#rw');
+if(!reduce)setInterval(()=>{const b=rw.firstElementChild;b.style.transform='translateY(-110%)';b.style.opacity=0;setTimeout(()=>{wi=(wi+1)%words.length;b.style.transition='none';b.textContent=words[wi];b.style.transform='translateY(110%)';b.offsetWidth;b.style.transition='';b.style.transform='';b.style.opacity=1},500)},2200);
+const FAQ=[['Do you work with pre-seed teams?','Sometimes. If you have funding for at least the Brand kickstart and a clear first customer, we are happy to talk.'],['Can you work with our in-house engineers?','Yes. We hand over Figma files with a design system and can pair with your team on the build, or build it ourselves.'],['What happens after launch?','Every sprint includes 30 days of tuning. After that, many teams move to the Product partner plan.'],['Do you work outside Rwanda?','Most of our founders are in East and West Africa and Europe. We work remotely and keep two hours of overlap with your time zone.'],['How fast can we start?','We usually book two to four weeks ahead. Send a brief and we will give you the next open launch window.']];
+$('#faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}<i aria-hidden="true">+</i></summary><p>${f[1]}</p></details>`).join('');
+
+}
+</script>
+</body>
+</html>

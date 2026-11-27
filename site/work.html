@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Studio · Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.work-hero h1{max-width:none;font-size:clamp(38px,7.2vw,140px)}
+.work-hero h1 span:first-child b{white-space:nowrap}
+.wh-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:28px}
+.wh-row .lead{margin:0;max-width:44ch}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.fbtn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;font:600 15px var(--text);color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.fbtn sup{font-size:11px;color:var(--or)}
+.fbtn[aria-pressed=true]{background:var(--ink);color:#fff}
+.wh-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center}
+.fan{position:relative;width:100%;max-width:440px;aspect-ratio:440/340;justify-self:end;pointer-events:none}
+.fan .wc{position:absolute;left:50%;top:50%;width:62%;margin-left:-31%;margin-top:-20.7%;transition:transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+@media(max-width:520px){.wh-top{grid-template-columns:minmax(0,1fr)}.fan{justify-self:center;width:86%;margin-top:8px}}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(16px,2vw,28px);padding-bottom:clamp(64px,9vw,120px)}
+.wcell{perspective:1200px}
+.wcell:nth-child(4n+2),.wcell:nth-child(4n+3){}
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
+.wcell .wc{position:relative;width:100%}
+.wyr{margin:12px 0 0;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wmeta{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-top:16px}
+.wmeta h2{font-size:clamp(22px,2.2vw,30px);margin:0}
+.wmeta p{color:var(--mute);font-size:15px;margin-top:4px}
+.wmeta .tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wmeta .tg span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.wcell.out{display:none}
+@media(max-width:760px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wsrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.wsrow div{border-top:1px solid #333;padding-top:24px}
+.wsrow div{min-width:0}
+.wsrow b{font-size:clamp(48px,6.4vw,104px);line-height:.85;display:block;white-space:nowrap}
+.wsrow p{color:#c4c4be;margin-top:14px;max-width:26ch}
+@media(max-width:760px){.wsrow{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body data-page="work">
+<nav class="nav" aria-label="Main">
+ <a class="logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a>
+ <ul>
+  <li><a href="work.html" data-nav="work">Work</a></li>
+  <li><a href="about.html" data-nav="about">About</a></li>
+  <li><a href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a href="services.html" data-nav="services">Services</a></li>
+  <li><a href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="nav-r"><a class="btn" href="contact.html">Start a project</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button></div>
+</nav>
+<div class="menu" id="menu" hidden>
+ <ul>
+  <li><a class="big d" href="index.html" data-nav="home">Home</a></li>
+  <li><a class="big d" href="work.html" data-nav="work">Work</a></li>
+  <li><a class="big d" href="about.html" data-nav="about">About</a></li>
+  <li><a class="big d" href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a class="big d" href="services.html" data-nav="services">Services</a></li>
+  <li><a class="big d" href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="menu-f"><span>hello@orbit.studio</span><span><b data-clock>--:--</b> in Kigali</span></div>
+</div>
+<main>
+
+<header class="phero work-hero">
+ <div class="wrap">
+  <div class="wh-top">
+   <div>
+    <div class="crumb"><a href="index.html">Home</a><span>/</span><span>Work</span></div>
+    <h1 class="d"><span><b>Work that</b></span><span><b>left the</b></span><span><b>ground</b></span></h1>
+   </div>
+   <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+  <div class="wh-row">
+   <p class="lead">Eight launches across fintech, health, climate and commerce. Hover a card to tilt it, click to open the full story.</p>
+   <div class="filters" role="group" aria-label="Filter launches">
+    <button type="button" class="fbtn" aria-pressed="true" data-f="all">All <sup>8</sup></button>
+    <button type="button" class="fbtn" aria-pressed="false" data-f="brand">Brand</button>
+    <button type="button" class="fbtn" aria-pressed="false" data-f="product">Product</button>
+    <button type="button" class="fbtn" aria-pressed="false" data-f="web">Web</button>
+   </div>
+  </div>
+ </div>
+</header>
+<section class="wrap wgrid" id="wgrid" aria-label="Launches"></section>
+<section class="band dark wstats">
+ <div class="wrap">
+  <span class="label">Across every launch</span>
+  <div class="wsrow">
+   <div data-rv><b class="d" data-count="410" data-prefix="$" data-suffix="M">$0M</b><p>raised by founders after launching with us</p></div>
+   <div data-rv="2"><b class="d" data-count="2.6" data-dec="1" data-suffix="M">0M</b><p>people using products we designed</p></div>
+   <div data-rv="3"><b class="d" data-count="11">0</b><p>countries, from Kigali to Lisbon</p></div>
+  </div>
+ </div>
+</section>
+<section class="band band-cta" id="contact">
+ <div class="wrap">
+  <div class="cta" id="cta">
+   <div class="cta-sun" id="ctaSun" aria-hidden="true"></div>
+   <span class="label" style="background:#1a1a1a;border-color:#333;color:#fff">Start a project</span>
+   <h2 class="d" style="margin-top:20px">Got something that needs to leave the ground?</h2>
+   <p>Tell us what you're building. We reply within one working day with a time to talk.</p>
+   <form id="form" novalidate>
+    <label for="email">Work email</label>
+    <div class="frow"><input id="email" type="email" autocomplete="email" placeholder="you@startup.com" required><button class="btn or mag" id="mag" type="submit">Launch it ↗</button></div>
+    <p id="fmsg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap ftop">
+  <a class="fcall d" href="contact.html"><span>Ready when</span><span>you are →</span></a>
+  <div class="fside">
+   <div class="clock"><i></i><div><b data-clock>--:--</b><br>in Kigali. We're online.</div></div>
+   <a class="fmail" href="mailto:hello@orbit.studio">hello@orbit.studio</a>
+  </div>
+ </div>
+ <div class="wrap fgrid">
+  <div><a class="logo footer-logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
+  <div><h4>Pages</h4><ul><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="studio.html">Studio</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="services.html#s-brand-identity">Brand</a></li><li><a href="services.html#s-product-design">Product</a></li><li><a href="services.html#s-launch-websites">Websites</a></li></ul></div>
+  <div><h4>Elsewhere</h4><ul><li><a href="https://dribbble.com">Dribbble</a></li><li><a href="https://www.behance.net">Behance</a></li><li><a href="https://www.linkedin.com">LinkedIn</a></li></ul></div>
+ </div>
+ <div class="wrap fnote"><span>© 2026 Orbit Studio</span><span>Orbit Studio is a fictional company. Every name, project, quote and number here is sample content.</span></div>
+</footer>
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="case-bg"></div>
+ <div class="sheet" id="sheet"><div class="case-in" id="caseIn"></div></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><span>Open</span></div>
+<div class="pt" id="pt" aria-hidden="true"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+
+const tagsOf=p=>{const s=p.serv.toLowerCase(),t=[];if(s.includes('brand'))t.push('brand');if(/app|product|system/.test(s))t.push('product');if(/site|store/.test(s))t.push('web');return t};
+$('#wgrid').innerHTML=P.map((p,i)=>`<article class="wcell" data-tags="${tagsOf(p).join(' ')}" style="view-transition-name:w${i}" data-rv="${i%2?2:1}"><div class="tilt">${cardHTML(p,i,'')}</div><p class="wyr">${p.y}</p></article>`).join('');
+$$('#wgrid [data-rv]').forEach(el=>rio.observe(el));
+$$('.fbtn').forEach(b=>b.addEventListener('click',()=>{
+ const f=b.dataset.f;
+ const run=()=>{$$('.fbtn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$$('.wcell').forEach(c=>c.classList.toggle('out',f!=='all'&&!c.dataset.tags.split(' ').includes(f)))};
+ if(document.startViewTransition&&!reduce)document.startViewTransition(run);else run();
+}));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+ $('#wgrid').addEventListener('pointermove',e=>{const c=e.target.closest('.wcell');if(!c)return;const t=c.querySelector('.tilt'),r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg) translateZ(10px)`});
+ $('#wgrid').addEventListener('pointerout',e=>{const c=e.target.closest('.wcell');if(c&&!c.contains(e.relatedTarget))c.querySelector('.tilt').style.transform=''});
+}
+const fan=$('#fan');
+fan.innerHTML=[3,1,6,0].map(i=>cardHTML(P[i],i,'','tabindex="-1" aria-hidden="true"').replace('data-i','data-x')).join('');
+const fcards=[...fan.children],base=[-18,-6,6,18];
+let fx=0,ftx=0;
+addEventListener('pointermove',e=>{ftx=e.clientX/innerWidth-.5});
+(function fanLoop(){fx+=(ftx-fx)*.06;const k=fan.clientWidth/440;fcards.forEach((c,i)=>{const a=base[i]+fx*14*(i-1.5);c.style.transform=`rotate(${a}deg) translate(${((i-1.5)*46+fx*30)*k}px,${Math.abs(i-1.5)*14*k}px)`});if(!reduce)requestAnimationFrame(fanLoop)})();
+
+}
+</script>
+</body>
+</html>

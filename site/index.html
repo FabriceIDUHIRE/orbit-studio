@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Studio · Launch studio for startups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* flight: hero that turns into a scroll-driven fly-through */
+.flight{position:relative;height:620vh}
+.fl-stick{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+.hero-ui{position:absolute;inset:0;z-index:8;padding-top:96px;display:flex;flex-direction:column;pointer-events:none;will-change:opacity,transform}
+.hero-ui a,.hero-ui button{pointer-events:auto}
+.hero-ui.gone,.hero-ui.gone a{pointer-events:none}
+.grid-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 72px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/72px 100%;opacity:.45;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 10%,transparent 70%);pointer-events:none}
+.hero-main{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;width:100%}
+.hero-ui h1{font-size:clamp(40px,6.2vw,100px);margin:22px 0 0}
+.hero-ui h1 span{display:block;overflow:hidden;padding-bottom:.04em}
+.hero-ui h1 span b{display:block;font-weight:inherit;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero-ui h1 span:nth-child(2) b{animation-delay:.08s}
+.hero-ui h1 span:nth-child(3) b{animation-delay:.16s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.slot{width:100%;max-width:600px;aspect-ratio:1;justify-self:end}
+.badge{position:absolute;z-index:2;left:52%;bottom:8%;width:118px;height:118px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-decoration:none}
+.badge .arr svg{animation:spin 2.4s linear infinite}
+.badge .arr{width:46px;height:46px;border-radius:50%;background:var(--or);display:grid;place-items:center;transition:transform .3s}
+.badge:hover .arr{transform:scale(1.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-foot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end;padding-block:24px 32px;border-top:1px solid var(--line);margin-top:12px}
+.hero-foot p{font-size:17px;color:var(--mute);max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.stats div{display:flex;flex-direction:column-reverse;gap:6px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stats dd{margin:0;font-size:clamp(30px,3.4vw,44px);white-space:nowrap}
+.stats dt{font-size:14px;color:var(--mute)}
+.space{position:absolute;inset:0;z-index:1}
+.space canvas{position:absolute;inset:0;width:100%;height:100%}
+.lay{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.ring{width:1000px;height:1000px;overflow:visible}
+.ring ellipse,.ring path,.ring circle{fill:none;vector-effect:non-scaling-stroke}
+.ring ellipse,.ring path{stroke:var(--ink)}
+.ring.back{z-index:2}
+.ring.back ellipse{stroke-dasharray:4 6;opacity:.5}
+.ring.back circle{stroke:var(--line)}
+.ring.front{z-index:6;pointer-events:none}
+.ring.front path{stroke-width:1.5}
+.planet{z-index:5;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffc2a8 0,#ff6a3d 22%,#ff4b1f 48%,#c8320c 82%,#8f2106 100%);box-shadow:inset -36px -44px 80px rgba(80,15,0,.35),0 60px 120px -60px rgba(255,75,31,.8)}
+.planet::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(-18deg,transparent 0 24px,rgba(120,25,0,.12) 24px 27px);-webkit-mask-image:radial-gradient(circle at 60% 60%,#000 30%,transparent 72%);mask-image:radial-gradient(circle at 60% 60%,#000 30%,transparent 72%)}
+.mini{position:absolute;left:0;top:0;width:132px;aspect-ratio:3/2;border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);will-change:transform,opacity;transform-origin:50% 50%}
+.mini b{font:700 11cqw var(--text)}
+.mini span{font:800 30cqw/.8 var(--disp);font-stretch:125%;align-self:flex-end}
+.fc{visibility:hidden}
+.fc.on{visibility:visible}
+.fc:focus-visible{outline:4px solid var(--or);outline-offset:6px}
+.fcap{position:absolute;left:0;top:0;z-index:40;transform-origin:50% 0;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font:600 14px var(--text);white-space:nowrap;pointer-events:none;opacity:0}
+.fcap i{width:8px;height:8px;border-radius:50%;background:var(--or)}
+.hud{position:absolute;z-index:45;left:max(4vw,16px);right:max(4vw,16px);bottom:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:24px;opacity:0;pointer-events:none}
+.hud.on{pointer-events:auto}
+.hud-l{display:flex;align-items:baseline;gap:10px}
+.hud-l b{font-size:clamp(44px,5vw,72px);line-height:.8}
+.hud-l .of{font-weight:600;color:var(--mute)}
+.hud-n{display:flex;flex-direction:column;margin-left:8px}
+.hud-n strong{font:800 18px var(--disp);font-stretch:125%;text-transform:uppercase}
+.hud-n span{font-size:14px;color:var(--mute)}
+.hud-bar{height:3px;background:rgba(12,12,12,.12);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.hud-bar i{display:block;height:100%;width:0;background:var(--or)}
+.skip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:rgba(242,242,239,.8);color:var(--ink);font:600 14px var(--text);cursor:pointer;backdrop-filter:blur(8px)}
+.skip:hover{background:var(--ink);color:#fff}
+.hint{position:absolute;z-index:45;left:50%;top:92px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:14px;font-weight:500;opacity:0;pointer-events:none;white-space:nowrap;backdrop-filter:blur(8px)}
+.glow{position:absolute;inset:0;z-index:50;background:radial-gradient(circle at 50% 42%,#ffd2bd 0,#ff6a3d 30%,#ff4b1f 60%,#c8320c 100%);opacity:0;pointer-events:none}
+.fade{position:absolute;inset:0;z-index:51;background:var(--bg);opacity:0;pointer-events:none}
+.fallback{display:none}
+@media(max-width:900px){
+ .hero-main{grid-template-columns:minmax(0,1fr);align-content:start}
+ .slot{justify-self:center;max-width:min(380px,40svh)}
+ .badge{left:auto;right:16px;bottom:auto;top:46%;width:92px;height:92px}
+ .hero-foot{grid-template-columns:minmax(0,1fr)}
+ .stats{display:none}
+}
+@media(max-width:600px){
+ .hero-foot p{display:none}
+ .hud{grid-template-columns:minmax(0,1fr) auto;bottom:16px;gap:12px}
+ .hud-bar{display:none}
+ .hud-n strong{font-size:15px}
+ .hud-n span{display:none}
+ .hint{top:84px;font-size:13px}
+}
+
+/* launch wheel */
+.work{position:relative;height:440vh;background:#e4e4df}
+.work-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.wstage{position:absolute;inset:0}
+.wstage .wc{position:absolute}
+.wc.ping{animation:ping 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,75,31,.7)}100%{box-shadow:0 0 0 28px rgba(255,75,31,0)}}
+.winfo{position:absolute;z-index:200;left:max(4vw,16px);top:50%;transform:translateY(-50%);width:min(32vw,400px)}
+.wnum{display:flex;align-items:baseline;gap:8px;margin-top:22px}
+.wnum b{font-size:clamp(84px,10vw,150px);line-height:.8}
+.wnum span{font:600 18px var(--text);color:var(--mute)}
+.winfo h2.d{font-size:clamp(30px,3.6vw,48px);margin-top:18px}
+.wmeta2{font-size:15px;color:var(--mute);margin-top:10px}
+.wtag{font-size:17px;margin-top:6px;max-width:30ch}
+.wctl{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.ibtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.ibtn:hover{background:var(--ink);color:#fff}
+.ibtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wbar{height:3px;background:rgba(12,12,12,.12);border-radius:3px;margin-top:22px;overflow:hidden}
+.wbar i{display:block;height:100%;width:0;background:var(--or)}
+.whint{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){
+ .work{height:400vh}
+ .winfo{top:84px;transform:none;left:16px;right:16px;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
+ .winfo .label,.winfo .wtag,.winfo .whint,.winfo .wbar{display:none}
+ .wnum{margin:0;grid-row:1/3}
+ .wnum b{font-size:72px}.wnum span{display:none}
+ .winfo h2.d{font-size:26px;margin:0}
+ .wmeta2{margin:4px 0 0}
+ .wctl{grid-column:1/-1;margin-top:14px}
+ .wctl .btn{flex:1}
+}
+/* process */
+.proc{position:relative;height:260vh;background:var(--card)}
+.proc-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding-top:92px;overflow:hidden;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 100%,var(--card)}
+.proc-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;width:100%}
+.proc-head h2.d{font-size:clamp(28px,3.8vw,50px)}
+.proc-head .lead{margin:0;max-width:40ch}
+.stage{position:relative;flex:1;width:100%;max-width:1280px;margin:16px auto 24px;perspective:1400px}
+.stage>svg{position:absolute;inset:0 max(4vw,16px);width:calc(100% - 2*max(4vw,16px));height:100%;overflow:visible}
+.stage .trail{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:7 9;opacity:.55}
+.pc{position:absolute;width:clamp(200px,21%,272px);background:var(--card);border-radius:18px;padding:22px 20px 20px;border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.04),0 26px 40px -26px rgba(0,0,0,.45);opacity:0;-webkit-font-smoothing:antialiased;backface-visibility:hidden}
+.pc.moving{will-change:transform}
+.pc .pin{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a7a7a,#111 60%);box-shadow:0 4px 6px rgba(0,0,0,.35)}
+.pc .no{position:absolute;top:16px;right:18px;font:600 13px var(--text);color:var(--mute)}
+.pc h3{font-size:clamp(22px,2.2vw,30px);margin:6px 0 10px}
+.pc p{font-size:14.5px;color:var(--mute);line-height:1.5}
+.pc .chips{display:flex;gap:6px;flex-wrap:nowrap;margin-top:14px}
+.pc .chips span{white-space:nowrap;font-size:12.5px;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid rgba(12,12,12,.18);color:var(--ink);font-weight:500}
+.pc.on{background:var(--ink);color:#fff}
+.pc.on p,.pc.on .no{color:#c9c9c3}
+.pc.on .chips span{background:#262626;border-color:#3a3a3a;color:#fff}
+.pc.on .pin{background:radial-gradient(circle at 35% 30%,#ffb29a,var(--or) 60%)}
+.c1{left:calc(max(4vw,16px) + 1%);top:36%}
+.c2{left:calc(max(4vw,16px) + 25%);top:2%}
+.c3{left:calc(max(4vw,16px) + 49%);top:38%}
+.c4{left:calc(max(4vw,16px) + 72%);top:4%}
+.ready{position:absolute;right:max(4vw,16px);bottom:4%;font:italic 600 clamp(18px,1.8vw,24px) var(--text);display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .5s,transform .5s;transform:translateY(10px)}
+.ready.show{opacity:1;transform:none}
+.ready i{width:40px;height:40px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+@media(max-width:760px){
+ .proc{height:240vh}
+ .proc-head .lead{display:none}
+ .stage>svg{display:none}
+ .pc{width:calc(50% - 22px);padding:18px 14px 14px}
+ .pc p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ .pc h3{font-size:20px}
+ .pc .chips{gap:4px}
+ .pc .chips span{font-size:10.5px;padding:3px 6px}
+ .c1{left:16px;top:4%}.c2{left:calc(50% + 6px);top:12%}.c3{left:16px;top:52%}.c4{left:calc(50% + 6px);top:60%}
+ .ready{bottom:2%}
+}
+@media(max-width:760px) and (max-height:700px){.pc p{display:none}}
+
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#c4c4be}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.svc article{min-height:0}}
+
+/* founders: incoming transmissions */
+.tx{background:var(--or);color:var(--ink);overflow:hidden;position:relative}
+.tx .label{background:rgba(255,255,255,.25);border-color:rgba(12,12,12,.2)}
+.tx-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);margin-top:40px;align-items:start}
+.tx-list{display:grid;gap:10px}
+.tx-tab{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px;border-radius:18px;border:1.5px solid rgba(12,12,12,.25);background:transparent;color:var(--ink);cursor:pointer;font:inherit;transition:background .3s,color .3s,border-color .3s;position:relative;overflow:hidden}
+.tx-tab i{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--or);display:grid;place-items:center;font:700 14px var(--text);font-style:normal}
+.tx-tab b{display:block;font-weight:600}
+.tx-tab span{font-size:14px;opacity:.75}
+.tx-tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tx-tab[aria-selected=true] i{background:var(--or);color:var(--ink)}
+.tx-tab u{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--or);text-decoration:none}
+.tx-scr{position:relative;border-radius:28px;background:var(--ink);color:#fff;padding:clamp(24px,4vw,48px);min-height:380px;display:flex;flex-direction:column;gap:28px;overflow:hidden}
+.tx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#b9b9b2}
+.tx-top b{color:var(--or);font-weight:600;display:flex;align-items:center;gap:8px}
+.tx-top b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.tx-q{font:600 clamp(24px,3vw,40px)/1.2 var(--disp);font-stretch:108%;letter-spacing:-.02em;min-height:4.8em;margin:0}
+.tx-q .caret{display:inline-block;width:.5em;height:.9em;background:var(--or);vertical-align:-.1em;margin-left:4px;animation:blink 1s steps(2) infinite}
+.wave{display:flex;align-items:center;gap:4px;height:40px;margin-top:auto}
+.wave i{flex:1;max-width:6px;border-radius:3px;background:#444;height:20%;transition:height .12s}
+.wave.live i{background:var(--or)}
+@media(max-width:820px){.tx-grid{grid-template-columns:minmax(0,1fr)}.tx-list{grid-template-columns:repeat(3,minmax(0,1fr))}.tx-tab{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.tx-tab span{display:none}}
+
+
+/* studio teaser */
+.studio{padding-block:clamp(80px,11vw,150px) clamp(48px,7vw,90px)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.st-copy h2.d{font-size:clamp(34px,4.4vw,64px);max-width:min(100%,16ch)}
+.st-copy .nums{margin-top:40px}
+@media(max-width:900px){.studio-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-ui h1 span b,.badge svg{animation:none}.flight{height:auto}.fl-stick{position:relative}}
+
+</style>
+</head>
+<body data-page="home">
+<nav class="nav" aria-label="Main">
+ <a class="logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a>
+ <ul>
+  <li><a href="work.html" data-nav="work">Work</a></li>
+  <li><a href="about.html" data-nav="about">About</a></li>
+  <li><a href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a href="services.html" data-nav="services">Services</a></li>
+  <li><a href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="nav-r"><a class="btn" href="contact.html">Start a project</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button></div>
+</nav>
+<div class="menu" id="menu" hidden>
+ <ul>
+  <li><a class="big d" href="index.html" data-nav="home">Home</a></li>
+  <li><a class="big d" href="work.html" data-nav="work">Work</a></li>
+  <li><a class="big d" href="about.html" data-nav="about">About</a></li>
+  <li><a class="big d" href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a class="big d" href="services.html" data-nav="services">Services</a></li>
+  <li><a class="big d" href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="menu-f"><span>hello@orbit.studio</span><span><b data-clock>--:--</b> in Kigali</span></div>
+</div>
+<main>
+<section class="flight" id="top" aria-label="Orbit Studio: our launches">
+ <div class="fl-stick" id="flStick">
+  <div class="space" id="space" aria-hidden="false">
+   <canvas id="stars" aria-hidden="true"></canvas>
+   <svg class="lay ring back" id="ringBack" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="380"/><ellipse cx="500" cy="500" rx="480" ry="150" transform="rotate(-14 500 500)"/></svg>
+   <div class="lay planet" id="planet" aria-hidden="true"></div>
+   <svg class="lay ring front" id="ringFront" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M20 500 A480 150 0 0 0 980 500" transform="rotate(-14 500 500)"/></svg>
+   <div id="fcards"></div>
+   <div class="fcap" id="fcap"><i></i>Click to explore</div>
+  </div>
+  <div class="hero-ui" id="heroUI">
+   <div class="grid-bg"></div>
+   <div class="wrap hero-main">
+    <div class="hero-copy">
+     <h1 class="d"><span><b>We launch</b></span><span><b>startups</b></span><span><b>into orbit</b></span></h1>
+    </div>
+    <div class="slot" id="slot"></div>
+    <a class="badge" href="#launches" data-launches aria-label="See our launches">
+     <span class="arr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0c0c0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+    </a>
+   </div>
+   <div class="wrap hero-foot">
+    <div>
+     <p>Orbit Studio is a brand, product and web studio for founders between seed and Series B. We find the story, design the product and ship the site in weeks, not quarters.</p>
+     <div class="ctas"><a class="btn or" href="#contact">Start a project</a><a class="btn ghost" href="#launches" data-launches>See our launches</a></div>
+    </div>
+    <dl class="stats">
+     <div><dt>launches since 2019</dt><dd class="d">140+</dd></div>
+     <div><dt>from kickoff to live, on average</dt><dd class="d">6 wks</dd></div>
+     <div><dt>raised by founders we've worked with</dt><dd class="d">$410M</dd></div>
+    </dl>
+   </div>
+  </div>
+  <p class="hint" id="hint">Keep scrolling to fly. Stop to look around.</p>
+  <div class="hud" id="hud">
+   <div class="hud-l"><b class="d" id="hNum">01</b><span class="of" id="hOf">/ 08</span><div class="hud-n"><strong id="hName">Kora</strong><span id="hMeta">Fintech · 2026</span></div></div>
+   <div class="hud-bar"><i id="hBar"></i></div>
+   <button class="skip" id="skip" type="button">Skip to studio ↓</button>
+  </div>
+ </div>
+</section>
+<section class="band fallback" id="fallback" aria-label="Selected launches"><div class="wrap"><span class="label">Selected launches</span><h2 class="d">Eight launches we're proud of</h2><div class="fb-grid" id="fbGrid"></div></div></section>
+
+<section class="work" id="work" aria-label="Selected launches">
+ <div class="work-sticky">
+  <div class="wstage" id="wstage"></div>
+  <div class="winfo">
+   <span class="label">Selected launches</span>
+   <div class="wnum"><b class="d" id="wNum">01</b><span id="wOf">/ 08</span></div>
+   <h2 class="d" id="wName">Kora</h2>
+   <p class="wmeta2" id="wMeta">Fintech · 2026</p>
+   <p class="wtag" id="wTag"></p>
+   <div class="wctl">
+    <button class="btn" id="wOpen" type="button">Open case study</button>
+    <button class="ibtn" id="wPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <button class="ibtn" id="wNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+   </div>
+   <div class="wbar"><i id="wBar"></i></div>
+   <p class="whint">Scroll to spin the wheel. Click any card to open it.</p>
+  </div>
+ </div>
+</section>
+<section class="studio" id="about">
+ <div class="wrap studio-grid">
+  <div class="st-copy">
+   <span class="label">The studio</span>
+   <h2 class="d">A small crew for big launches</h2>
+   <p class="lead">Seven designers and engineers in Kigali. The people who pitch the work do the work.</p>
+   <a class="btn" href="studio.html" style="margin-top:24px">Meet the crew →</a>
+   <div class="nums">
+    <div class="num dk" data-rv><b class="d" data-count="140" data-suffix="+">0</b><p>launches since 2019</p></div>
+    <div class="num or" data-rv="2"><b class="d" data-count="6" data-suffix=" wks">0</b><p>average from kickoff to live</p></div>
+    <div class="num" data-rv="3"><b class="d" data-count="3.2" data-dec="1" data-suffix="×">0</b><p>average lift in sign-ups after a relaunch</p></div>
+    <div class="num" data-rv="4"><b class="d" data-count="0">0</b><p>account managers between you and us</p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="22" fill="#ff4b1f"/><ellipse cx="60" cy="60" rx="46" ry="14" fill="none" stroke="#0c0c0c" stroke-width="1.5" transform="rotate(-18 60 60)"/></svg></div>
+   </div>
+  </div>
+  <div class="crew" aria-label="The crew. Hover a planet to meet them."></div>
+ </div>
+</section>
+<section class="proc" id="process">
+ <div class="proc-sticky">
+  <div class="wrap proc-head">
+   <div><span class="label">How we work</span><h2 class="d">Four steps from idea to liftoff</h2></div>
+   <p class="lead">Keep scrolling. Every launch follows the same flight plan, tuned to your stage and your runway.</p>
+  </div>
+  <div class="stage" id="stage">
+   <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs><mask id="trailMask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="700"><path id="trailReveal" d="M130 350 C 200 200, 300 140, 370 140 S 560 370, 630 370 S 800 150, 860 150 S 980 420, 900 530" fill="none" stroke="#fff" stroke-width="30" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs>
+    <path class="trail" mask="url(#trailMask)" d="M130 350 C 200 200, 300 140, 370 140 S 560 370, 630 370 S 800 150, 860 150 S 980 420, 900 530"/>
+   </svg>
+   <article class="pc c1"><span class="pin"></span><span class="no">/01</span><h3 class="d">Discover</h3><p>Founder interviews, user calls and a teardown of everyone you compete with. We leave with one sentence that explains you.</p><div class="chips"><span>Research</span><span>Positioning</span></div></article>
+   <article class="pc c2"><span class="pin"></span><span class="no">/02</span><h3 class="d">Define</h3><p>Name, story and a launch scope we both sign. We agree on what ships first and what can wait.</p><div class="chips"><span>Strategy</span><span>Scope</span></div></article>
+   <article class="pc c3"><span class="pin"></span><span class="no">/03</span><h3 class="d">Design</h3><p>Brand, product and site designed together in weekly sprints, with prototypes you can put in front of users.</p><div class="chips"><span>Brand</span><span>UI/UX</span></div></article>
+   <article class="pc c4"><span class="pin"></span><span class="no">/04</span><h3 class="d">Launch</h3><p>We build, test and ship, then stay for the first 30 days to tune whatever the numbers say.</p><div class="chips"><span>Build</span><span>Go live</span></div></article>
+   <div class="ready" id="ready">Ready for liftoff <i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0c0c0c" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i></div>
+  </div>
+ </div>
+</section>
+<section class="band dark" id="services">
+ <div class="wrap">
+  <div class="svc-head">
+   <div><span class="label">What we do</span><h2 class="d">We design momentum, not just impressions</h2></div>
+   <p class="lead">Pick one service or the whole launch. Hover a row for a preview, click it for the full details.</p>
+  </div>
+  <ol class="slist" id="slist"></ol>
+  <a class="btn or" href="services.html" style="margin-top:40px">All services and pricing →</a>
+ </div>
+</section>
+<div class="spv" id="spv" aria-hidden="true"></div>
+<section class="band tx" id="voices">
+ <div class="wrap">
+  <span class="label">Founders</span>
+  <h2 class="d">Incoming transmissions from launch day</h2>
+  <div class="tx-grid">
+   <div class="tx-list" role="tablist" aria-label="Founders" id="txList"></div>
+   <div class="tx-scr" role="tabpanel" id="txPanel" aria-live="polite">
+    <div class="tx-top"><b>Receiving</b><span id="txMeta">Kigali · 2026</span></div>
+    <p class="tx-q" id="txQ"></p>
+    <div class="wave" id="wave"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band band-cta" id="contact">
+ <div class="wrap">
+  <div class="cta" id="cta">
+   <div class="cta-sun" id="ctaSun" aria-hidden="true"></div>
+   <span class="label" style="background:#1a1a1a;border-color:#333;color:#fff">Start a project</span>
+   <h2 class="d" style="margin-top:20px">Got something that needs to leave the ground?</h2>
+   <p>Tell us what you're building. We reply within one working day with a time to talk.</p>
+   <form id="form" novalidate>
+    <label for="email">Work email</label>
+    <div class="frow"><input id="email" type="email" autocomplete="email" placeholder="you@startup.com" required><button class="btn or mag" id="mag" type="submit">Launch it ↗</button></div>
+    <p id="fmsg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap ftop">
+  <a class="fcall d" href="contact.html"><span>Ready when</span><span>you are →</span></a>
+  <div class="fside">
+   <div class="clock"><i></i><div><b data-clock>--:--</b><br>in Kigali. We're online.</div></div>
+   <a class="fmail" href="mailto:hello@orbit.studio">hello@orbit.studio</a>
+  </div>
+ </div>
+ <div class="wrap fgrid">
+  <div><a class="logo footer-logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
+  <div><h4>Pages</h4><ul><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="studio.html">Studio</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="services.html#s-brand-identity">Brand</a></li><li><a href="services.html#s-product-design">Product</a></li><li><a href="services.html#s-launch-websites">Websites</a></li></ul></div>
+  <div><h4>Elsewhere</h4><ul><li><a href="https://dribbble.com">Dribbble</a></li><li><a href="https://www.behance.net">Behance</a></li><li><a href="https://www.linkedin.com">LinkedIn</a></li></ul></div>
+ </div>
+ <div class="wrap fnote"><span>© 2026 Orbit Studio</span><span>Orbit Studio is a fictional company. Every name, project, quote and number here is sample content.</span></div>
+</footer>
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="case-bg"></div>
+ <div class="sheet" id="sheet"><div class="case-in" id="caseIn"></div></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><span>Open</span></div>
+<div class="pt" id="pt" aria-hidden="true"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+/* flight */
+const fl=$('#top'),stick=$('#flStick'),heroUI=$('#heroUI'),slot=$('#slot'),cv=$('#stars'),cx2=cv.getContext('2d');
+const ringBack=$('#ringBack'),ringFront=$('#ringFront'),planet=$('#planet'),fcap=$('#fcap'),hud=$('#hud'),hint=$('#hint');
+const space=$('#space');
+space.insertAdjacentHTML('beforeend',P.slice(0,6).map((p,i)=>`<div class="mini t-${p.t}" aria-hidden="true"><b>${p.n}</b><span>${i+1}</span></div>`).join(''));
+const minis=$$('.mini');
+$('#fcards').innerHTML=P.map((p,i)=>cardHTML(p,i,'fc','tabindex="-1"').replace('data-i=','data-go=').replace('Open the','Spin to the')).join('');
+const fcs=$$('.fc');
+$('#fbGrid').innerHTML=P.map((p,i)=>cardHTML(p,i,'fb')).join('');
+let W=0,H=0,slotR={x:0,y:0,s:400},dpr=1,lastP=-1,idleBase=0,active=-1;
+const stars=[];{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<140;i++)stars.push({x:r()*2-1,y:r()*2-1,z:r()});}
+function measure(){
+ W=stick.clientWidth;H=stick.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
+ const t=heroUI.style.transform;heroUI.style.transform='none';
+ const a=slot.getBoundingClientRect(),b=stick.getBoundingClientRect();
+ slotR={x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2,s:a.width};
+ heroUI.style.transform=t;cv.width=W*dpr;cv.height=H*dpr;lastP=-1;
+}
+const fro=new ResizeObserver(measure);fro.observe(stick);measure();
+const flP=()=>{const r=fl.getBoundingClientRect(),d=r.height-innerHeight;return d>0?clamp(-r.top/d,0,1):0};
+const Q0=.06,Q1=.78,QA=-.7,QB=N-1+.45;
+const qOf=p=>QA+(p-Q0)/(Q1-Q0)*(QB-QA);
+const pOfCard=i=>Q0+(i-QA)/(QB-QA)*(Q1-Q0);
+const hold=q=>{const f=Math.floor(q),x=q-f;return f+x-Math.sin(2*Math.PI*x)/(2*Math.PI)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const geo=[];
+function flightFrame(t){
+ const p=reduce?0:flP();
+ if(p<=0)idleBase=t*.00016;
+ if(p===lastP&&p>0)return;lastP=p;
+ /* phase A: headline leaves, system centres */
+ const a=ease(clamp(p/.06,0,1));
+ heroUI.style.opacity=1-a;heroUI.style.transform=`translateY(${-a*70}px)`;heroUI.classList.toggle('gone',a>.5);
+ const S0=Math.min(W*.72,H*.66);
+ const S=lerp(slotR.s,S0,a),cx=lerp(slotR.x,W/2,a),cy=lerp(slotR.y,H*(W<700?.36:.38),a);
+ const travel=ease(clamp((p-.06)/(Q1-.06),0,1));
+ const exit=ease(clamp((p-.8)/.17,0,1)),zf=1-exit;
+ const ps=(1+.45*travel)*zf+.0001;
+ const k=S*ps/1000;
+ const ox=cx-500*k,oy=cy-500*k;
+ ringBack.style.transform=ringFront.style.transform=`translate(${ox}px,${oy}px) scale(${k})`;
+ const pk=k,pox=cx-250*pk,poy=cy-250*pk;
+ planet.style.transform=`translate(${pox}px,${poy}px) scale(${pk})`;
+ space.style.opacity=1-clamp((exit-.75)/.25,0,1);
+ /* hero minis on the ring */
+ const mA=1-clamp(p/.05,0,1),base=idleBase+p*10,tilt=-14*Math.PI/180,rx=480*k,ry=150*k;
+ minis.forEach((m,i)=>{
+  if(mA<=0){m.style.opacity=0;return}
+  const an=base+i*Math.PI*2/minis.length,x0=rx*Math.cos(an),y0=ry*Math.sin(an);
+  const x=x0*Math.cos(tilt)-y0*Math.sin(tilt),y=x0*Math.sin(tilt)+y0*Math.cos(tilt),f=(Math.sin(an)+1)/2;
+  const sc=S/560*(.7+.3*f);
+  m.style.transform=`translate(${cx+x-66}px,${cy+y-44}px) scale(${sc}) rotate(${-8+Math.cos(an)*8}deg)`;
+  m.style.zIndex=Math.sin(an)>0?7:3;m.style.opacity=(.5+.5*f)*mA;
+ });
+ /* stars: dust rushing past */
+ cx2.setTransform(dpr,0,0,dpr,0,0);cx2.clearRect(0,0,W,H);
+ const sa=clamp((p-.02)/.06,0,1)*zf;
+ if(sa>0){cx2.fillStyle='#0c0c0c';for(const s of stars){let z=(s.z-p*4)%1;if(z<0)z+=1;z=z*.95+.05;const X=W/2+s.x/z*W*.35,Y=cy+s.y/z*H*.35;if(X<0||X>W||Y<0||Y>H)continue;cx2.globalAlpha=sa*(1-z)*.45;cx2.beginPath();cx2.arc(X,Y,(1-z)*2.6+.3,0,6.283);cx2.fill();}cx2.globalAlpha=1;}
+ /* flying launches: planets orbiting the sun, scroll-driven */
+ const q=qOf(p),qe=hold(q);
+ const cAlpha=clamp((p-.04)/.04,0,1)*(1-clamp(exit/.7,0,1));
+ const r0=clamp(W*.32,150,460)*(1+.1*travel),r=r0*(.15+.85*zf),F=r0*2;
+ const frontW=(W<700?Math.min(W*.58,260):Math.min(W*.3,320,H*.34))*(.3+.7*zf),cb=frontW/2,ch=cb/1.5;
+ const pr=S*ps/4,dy=pr+frontW/3+14;
+ fcs.forEach((c,i)=>{
+  if(cAlpha<=0){c.classList.remove('on');c.tabIndex=-1;geo[i]=null;return}
+  c.classList.add('on');
+  const ph=(i-qe)*2*Math.PI/N,X=r*Math.sin(ph),Z=-r*Math.cos(ph),Y=-Z*dy/(2*r);
+  const sc=F/(F+Z),f=(Math.cos(ph)+1)/2;
+  const sx=cx+X*sc,sy=cy+Y*sc,rot=-Math.sin(ph)*10;
+  c.style.width=cb+'px';
+  c.style.transform=`translate(${sx-cb/2}px,${sy-ch/2}px) scale(${sc}) rotate(${rot}deg)`;
+  const op=cAlpha*(.25+.75*f**1.5);
+  c.style.opacity=op;c.style.zIndex=Z<0?10+Math.round(-Z/r*20):1+Math.round(f*3);
+  c.style.pointerEvents=op>.45?'auto':'none';
+  geo[i]={sx,sy,w:cb*sc,h:ch*sc,op};
+ });
+ /* front card, caption, HUD */
+ const ai=clamp(Math.round(q),0,N-1),near=1-Math.min(1,Math.abs(q-Math.round(q))*4);
+ if(ai!==active){active=ai;const pr=P[ai];$('#hNum').textContent=pad(ai);$('#hOf').textContent='/ '+String(N).padStart(2,'0');$('#hName').textContent=pr.n;$('#hMeta').textContent=pr.sec+' · '+pr.y;fcs.forEach((c,i)=>c.tabIndex=i===ai?0:-1)}
+ const g=geo[ai];
+ if(g&&cAlpha>0){fcap.style.opacity=near*cAlpha*(q>=-.25&&q<=N-.75?1:0);fcap.style.transform=`translate(${g.sx}px,${g.sy+g.h/2+16}px) translateX(-50%)`}else fcap.style.opacity=0;
+ const hA=clamp((p-.06)/.03,0,1)*(1-clamp((p-.78)/.03,0,1));
+ hud.style.opacity=hA;hud.classList.toggle('on',hA>.5);
+ $('#hBar').style.width=clamp((q+.3)/(N-.7),0,1)*100+'%';
+ hint.style.opacity=clamp((p-.05)/.02,0,1)*(1-clamp((p-.12)/.04,0,1));
+ /* dive into the sun */
+}
+const scrollToP=(p,behavior)=>{const top=scrollY+fl.getBoundingClientRect().top+p*(fl.offsetHeight-innerHeight);scrollTo({top,behavior:behavior||(reduce?'auto':'smooth')})};
+const goToCard=(i,b)=>scrollToP(pOfCard(i),b);
+$$('[data-launches]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(reduce)$('#fallback').scrollIntoView();else goToCard(0)}));
+$('#skip').onclick=()=>$('#about').scrollIntoView({behavior:reduce?'auto':'smooth'});
+if(reduce){$('#fallback').style.display='block';space.querySelectorAll('.fc').forEach(c=>c.remove())}
+
+/* launch wheel: where case studies open */
+const work=$('#work'),wstage=$('#wstage');
+wstage.innerHTML=P.map((p,i)=>cardHTML(p,i,'')).join('');
+const wcards=[...wstage.querySelectorAll('.wc')];
+let wW=0,wH=0,wActive=-1,wLast=-1;
+const wro=new ResizeObserver(()=>{wW=wstage.clientWidth;wH=wstage.clientHeight;wLast=-1});wro.observe(wstage);
+function wheelFrame(p){
+ if(p===wLast)return;wLast=p;
+ const mob=wW<760,cw=mob?Math.min(wW*.8,340):clamp(wW*.34,300,470),ch=cw/1.5;
+ const R=mob?wH*1.35:Math.max(wH*1.2,820),fx=mob?wW/2:wW*.67,cy=mob?wH*.62:wH/2,cx=fx-R,step=(ch+(mob?22:30))/R,off=p*(N-1);
+ wcards.forEach((c,i)=>{
+  const d=i-off,a=d*step,ad=Math.abs(d),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),s=1-Math.min(ad,3)*.07;
+  c.style.width=cw+'px';
+  c.style.transform=`translate(${x-cw/2}px,${y-ch/2}px) rotate(${a}rad) scale(${s})`;
+  c.style.opacity=ad>3.4?0:1-Math.min(ad,3)*.2;
+  c.style.zIndex=100-Math.round(ad*10);
+  c.tabIndex=ad<.5?0:-1;
+ });
+ const a=clamp(Math.round(off),0,N-1);
+ if(a!==wActive){wActive=a;const pr=P[a];$('#wNum').textContent=pad(a);$('#wOf').textContent='/ '+String(N).padStart(2,'0');$('#wName').textContent=pr.n;$('#wMeta').textContent=pr.sec+' · '+pr.y;$('#wTag').textContent=pr.tag}
+ $('#wBar').style.width=(p*100)+'%';
+}
+const wGoTo=(i,behavior)=>{const top=scrollY+work.getBoundingClientRect().top+(i/(N-1))*(work.offsetHeight-innerHeight)+2;scrollTo({top,behavior:behavior||(reduce?'auto':'smooth')})};
+$('#wPrev').onclick=()=>wGoTo(Math.max(0,wActive-1));
+$('#wNext').onclick=()=>wGoTo(Math.min(N-1,wActive+1));
+$('#wOpen').onclick=()=>openCase(wActive,wcards[wActive]);
+/* hero cards don't open: they fly you to the wheel, spun to that project */
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.fc[data-go]');if(!c)return;
+ const i=+c.dataset.go;wGoTo(i);
+ const t=wcards[i];setTimeout(()=>{t.classList.remove('ping');t.offsetWidth;t.classList.add('ping')},reduce?0:900);
+});
+/* process cards */
+const proc=$('#process'),pcs=$$('.pc'),rots=[-4,3,-3,4],reveal=$('#trailReveal'),ready=$('#ready');
+function procFrame(p){
+ if(reduce)p=1;
+ pcs.forEach((c,i)=>{
+  const s=i*.17,k=clamp((p-s)/.22,0,1),e=ease(k),side=i%2?1:-1;
+  c.style.opacity=k>0?1:0;
+  /* once landed, drop the 3D transform so the text renders crisp */
+  c.style.transform=k>=1?`rotate(${rots[i]}deg)`:`translate3d(${(1-e)*side*120}px,${(1-e)*-105}vh,0) rotateX(${(1-e)*50}deg) rotate(${rots[i]+(1-e)*side*34}deg)`;
+  c.classList.toggle('moving',k>0&&k<1);
+  c.classList.toggle('on',k>=1&&(p<.92?Math.min(3,Math.floor((p-.17)/.17))===i:i===3));
+ });
+ reveal.style.strokeDashoffset=1-clamp((p-.12)/.66,0,1);
+ ready.classList.toggle('show',p>.86);
+}
+
+
+/* founders: transmissions */
+const TX=[['AM','Aline M.','Co-founder, Kora','We came in with a spreadsheet of features and left with a product our users explain to each other.','Kigali · 2026'],['DO','David O.','CEO, Paperplane','They shipped our site in five weeks. It still converts better than every variant we have tested since.','Nairobi · 2024'],['GU','Grace U.','Founder, Nyota','They argued with us in the best way. The brand is sharper because they pushed back.','Lagos · 2024']];
+$('#txList').innerHTML=TX.map((t,i)=>`<button class="tx-tab" role="tab" type="button" aria-selected="${i===0}" data-t="${i}"><i>${t[0]}</i><div><b>${t[1]}</b><span>${t[2]}</span></div><u></u></button>`).join('');
+$('#wave').innerHTML='<i></i>'.repeat(48);
+const waveBars=$$('#wave i'),txQ=$('#txQ'),tabs=$$('.tx-tab');
+let txI=0,txChar=0,txStart=0,txVisible=false,txTimer=0;
+function txSet(i){txI=i;txChar=0;txStart=performance.now();tabs.forEach((t,k)=>{t.setAttribute('aria-selected',String(k===i));t.querySelector('u').style.width='0'});$('#txMeta').textContent=TX[i][4];if(reduce){txQ.textContent='“'+TX[i][3]+'”'}}
+tabs.forEach(t=>t.addEventListener('click',()=>txSet(+t.dataset.t)));
+new IntersectionObserver(es=>{txVisible=es[0].isIntersecting;if(txVisible&&!txStart)txSet(0)},{threshold:.4}).observe($('#voices'));
+function txFrame(t){
+ if(!txVisible||reduce)return;
+ const q='“'+TX[txI][3]+'”',n=Math.min(q.length,Math.floor((t-txStart)/28));
+ if(n!==txChar){txChar=n;txQ.innerHTML='';txQ.append(q.slice(0,n));const c=document.createElement('span');c.className='caret';txQ.append(c)}
+ const typing=n<q.length;$('#wave').classList.toggle('live',typing);
+ waveBars.forEach((b,i)=>b.style.height=(typing?20+Math.abs(Math.sin(t/90+i*.7)*Math.sin(t/230+i))*80:12+Math.sin(i*.5)*6)+'%');
+ const done=(q.length*28),hold=6000,el=t-txStart-done;
+ tabs[txI].querySelector('u').style.width=clamp(el/hold,0,1)*100+'%';
+ if(el>hold)txSet((txI+1)%TX.length);
+}
+
+ORB.onNext=i=>{if(reduce&&!document.querySelector('#work'))return $$('.fb')[i];wGoTo(i,'auto');wLast=-1;wheelFrame(prog(work));return wcards[i]};
+const prog=el=>{const r=el.getBoundingClientRect(),d=r.height-innerHeight;return d>0?clamp(-r.top/d,0,1):0};
+function frame(t){flightFrame(t);wheelFrame(prog(work));procFrame(prog(proc));txFrame(t);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+}
+</script>
+</body>
+</html>

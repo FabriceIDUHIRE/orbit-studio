@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Studio · Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.ch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ch-l h1{font-size:clamp(42px,5.6vw,92px)}
+.ch-l .lead{margin-top:24px}
+.infos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:36px}
+.info.mail{grid-column:1/-1;min-height:0}
+.info{border-radius:20px;padding:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:140px}
+.info span{font-size:13px;color:var(--mute)}
+.info b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.info b.d{font-size:40px;font-weight:800}
+.info em{font-style:normal;font-size:13px;color:var(--mute);margin-top:auto;display:flex;align-items:center;gap:6px}
+.info em i{width:8px;height:8px;border-radius:50%;background:#3ad07a}
+.info.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.info.dk span,.info.dk em{color:#bdbdb6}
+.info.or{background:var(--or);border-color:var(--or)}
+.info.or span,.info.or em{color:#3a1407}
+@media(max-width:1000px){.ch-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.infos{grid-template-columns:minmax(0,1fr)}.info{min-height:0}}
+.brief{border-radius:32px;background:var(--ink);color:#fff;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden;min-height:560px}
+.brief::before{content:"";position:absolute;width:340px;height:340px;right:-140px;top:-140px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffc2a8,#ff4b1f 45%,#8f2106)}
+.steps{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:32px;max-width:60%}
+.steps i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #555;transition:background .4s,border-color .4s}
+.steps i.on{background:var(--or);border-color:var(--or)}
+.steps b{flex:1;height:2px;background:#333;position:relative;overflow:hidden}
+.steps b u{position:absolute;inset:0;background:var(--or);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}
+.steps b u.on{transform:scaleX(1)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.step{display:none;animation:stepIn .5s cubic-bezier(.2,.8,.2,1)}
+.step.on{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+legend{font-size:clamp(30px,3.4vw,46px);padding:0;margin-bottom:8px;position:relative}
+.hintp{color:#a9a9a2;margin:0 0 14px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid #444;background:transparent;color:#fff;font:500 15px var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.opt:hover{border-color:#fff}
+.opt[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--ink);transform:translateY(-2px)}
+.fields{display:grid;gap:12px;margin-top:8px}
+.fields label{display:grid;gap:6px;font-size:14px;color:#d9d9d3}
+.fields input,.fields textarea{font:16px var(--text);color:#fff;background:#1a1a1a;border:1.5px solid #444;border-radius:14px;padding:14px 16px;resize:vertical}
+.fields input:focus,.fields textarea:focus{border-color:var(--or);outline:none}
+.err{min-height:22px;color:#ffb29a;font-size:14px;margin:16px 0 0}
+.bnav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.bnav .btn.ghost{color:#fff;border-color:#555}
+.bnav .btn:disabled{opacity:.35;cursor:default;transform:none}
+.done{text-align:left;animation:stepIn .6s cubic-bezier(.2,.8,.2,1)}
+.done h2{font-size:clamp(36px,4vw,56px);margin:24px 0 12px}
+.done #sum{color:#e4e4de;font-size:17px;margin-bottom:12px}
+.done .btn.ghost{color:#fff;border-color:#555;margin-top:12px}
+.rocket{width:120px;height:120px;border-radius:50%;border:1.5px dashed #555;position:relative;animation:spin 3s linear infinite}
+.rocket span{position:absolute;left:50%;top:-10px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(255,75,31,.25)}
+.rocket::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#fff}
+
+</style>
+</head>
+<body data-page="contact">
+<nav class="nav" aria-label="Main">
+ <a class="logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a>
+ <ul>
+  <li><a href="work.html" data-nav="work">Work</a></li>
+  <li><a href="about.html" data-nav="about">About</a></li>
+  <li><a href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a href="services.html" data-nav="services">Services</a></li>
+  <li><a href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="nav-r"><a class="btn" href="contact.html">Start a project</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button></div>
+</nav>
+<div class="menu" id="menu" hidden>
+ <ul>
+  <li><a class="big d" href="index.html" data-nav="home">Home</a></li>
+  <li><a class="big d" href="work.html" data-nav="work">Work</a></li>
+  <li><a class="big d" href="about.html" data-nav="about">About</a></li>
+  <li><a class="big d" href="studio.html" data-nav="studio">Studio</a></li>
+  <li><a class="big d" href="services.html" data-nav="services">Services</a></li>
+  <li><a class="big d" href="contact.html" data-nav="contact">Contact</a></li>
+ </ul>
+ <div class="menu-f"><span>hello@orbit.studio</span><span><b data-clock>--:--</b> in Kigali</span></div>
+</div>
+<main>
+
+<header class="phero contact-hero">
+ <div class="wrap ch-grid">
+  <div class="ch-l">
+   <div class="crumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
+   <h1 class="d"><span><b>Let's launch</b></span><span><b>something</b></span></h1>
+   <p class="lead">Three quick steps and we'll come back within one working day with a time to talk and our next open launch window.</p>
+   <div class="infos">
+    <div class="info dk"><span>Local time</span><b class="d" data-clock>--:--</b><em><i></i>We're online in Kigali</em></div>
+    <div class="info mail"><span>Email</span><b>hello@orbit.studio</b><em>Replies within a working day</em></div>
+    <div class="info or"><span>Studio</span><b>KG 7 Ave, Kigali</b><em>Coffee on us, book ahead</em></div>
+   </div>
+  </div>
+  <div class="brief" id="brief">
+   <div class="steps" aria-hidden="true"><i class="on"></i><b><u id="sbar"></u></b><i></i><b><u></u></b><i></i></div>
+   <form id="bform" novalidate>
+    <fieldset class="step on" data-step="0">
+     <legend class="d">What do you need?</legend><p class="hintp">Pick as many as you like.</p>
+     <div class="opts" data-multi="need"></div>
+    </fieldset>
+    <fieldset class="step" data-step="1">
+     <legend class="d">Budget and timing</legend>
+     <p class="hintp">Rough is fine.</p>
+     <div class="opts" data-single="budget"></div>
+     <p class="hintp" style="margin-top:20px">When should it be live?</p>
+     <div class="opts" data-single="when"></div>
+    </fieldset>
+    <fieldset class="step" data-step="2">
+     <legend class="d">About you</legend>
+     <div class="fields">
+      <label for="bn">Your name<input id="bn" autocomplete="name" required></label>
+      <label for="be">Work email<input id="be" type="email" autocomplete="email" required></label>
+      <label for="bc">Company<input id="bc" autocomplete="organization"></label>
+      <label for="bm">What are you building?<textarea id="bm" rows="3"></textarea></label>
+     </div>
+    </fieldset>
+    <div class="done" id="done" hidden>
+     <div class="rocket" aria-hidden="true"><span></span></div>
+     <h2 class="d">Brief received</h2>
+     <p id="sum"></p>
+     <p class="hintp">This is a demo site, so nothing was actually sent.</p>
+     <button type="button" class="btn ghost" id="again">Start another brief</button>
+    </div>
+    <p class="err" id="berr" role="alert"></p>
+    <div class="bnav" id="bnav"><button type="button" class="btn ghost" id="bback" disabled>Back</button><button type="submit" class="btn or" id="bnext">Next</button></div>
+   </form>
+  </div>
+ </div>
+</header>
+</main>
+<footer>
+ <div class="wrap ftop">
+  <a class="fcall d" href="contact.html"><span>Ready when</span><span>you are →</span></a>
+  <div class="fside">
+   <div class="clock"><i></i><div><b data-clock>--:--</b><br>in Kigali. We're online.</div></div>
+   <a class="fmail" href="mailto:hello@orbit.studio">hello@orbit.studio</a>
+  </div>
+ </div>
+ <div class="wrap fgrid">
+  <div><a class="logo footer-logo" href="index.html" aria-label="Orbit Studio home"><i></i>orbit<span>studio</span></a><p style="color:#9a9a94;margin-top:14px;max-width:30ch">A launch studio for startups. KG 7 Ave, Kigali.</p></div>
+  <div><h4>Pages</h4><ul><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="studio.html">Studio</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="services.html#s-brand-identity">Brand</a></li><li><a href="services.html#s-product-design">Product</a></li><li><a href="services.html#s-launch-websites">Websites</a></li></ul></div>
+  <div><h4>Elsewhere</h4><ul><li><a href="https://dribbble.com">Dribbble</a></li><li><a href="https://www.behance.net">Behance</a></li><li><a href="https://www.linkedin.com">LinkedIn</a></li></ul></div>
+ </div>
+ <div class="wrap fnote"><span>© 2026 Orbit Studio</span><span>Orbit Studio is a fictional company. Every name, project, quote and number here is sample content.</span></div>
+</footer>
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="case-bg"></div>
+ <div class="sheet" id="sheet"><div class="case-in" id="caseIn"></div></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><span>Open</span></div>
+<div class="pt" id="pt" aria-hidden="true"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+
+const OPTS={need:['Brand identity','Product design','Website','Design system','Motion & 3D','Pitch deck'],budget:['$8–15k','$15–30k','$30–60k','$60k+'],when:['ASAP','1–2 months','3+ months','Not sure']};
+$$('.opts').forEach(o=>{const k=o.dataset.multi||o.dataset.single;o.innerHTML=OPTS[k].map(v=>`<button type="button" class="opt" aria-pressed="false">${v}</button>`).join('');o.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(o.dataset.single)o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));else b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));$('#berr').textContent=''})});
+const steps=$$('.step'),dots=$$('.steps i'),bars=$$('.steps b u');let st=0;
+const picked=k=>[...document.querySelectorAll(`[data-${k==='need'?'multi':'single'}="${k}"] .opt[aria-pressed=true]`)].map(b=>b.textContent);
+function show(n){st=n;steps.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));bars.forEach((b,i)=>b.classList.toggle('on',i<n));$('#bback').disabled=n===0;$('#bnext').textContent=n===2?'Send brief ↗':'Next';$('#berr').textContent='';const f=steps[n].querySelector('legend');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+$('#bback').onclick=()=>show(Math.max(0,st-1));
+$('#bform').addEventListener('submit',e=>{
+ e.preventDefault();const err=$('#berr');
+ if(st===0){if(!picked('need').length){err.textContent='Pick at least one thing you need.';return}show(1);return}
+ if(st===1){if(!picked('budget').length||!picked('when').length){err.textContent='Choose a budget and a timing.';return}show(2);return}
+ const nm=$('#bn').value.trim(),em=$('#be').value.trim();
+ if(!nm){err.textContent='Tell us your name.';$('#bn').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Enter a valid work email.';$('#be').focus();return}
+ steps.forEach(s=>s.classList.remove('on'));$('#bnav').hidden=true;err.textContent='';dots.forEach(d=>d.classList.add('on'));bars.forEach(b=>b.classList.add('on'));
+ const sum=$('#sum');sum.textContent=`Thanks ${nm}. ${picked('need').join(', ')}, ${picked('budget')[0]}, live ${picked('when')[0].toLowerCase()}. We'd reply to ${em}.`;
+ $('#done').hidden=false;
+});
+$('#again').onclick=()=>{$('#done').hidden=true;$('#bnav').hidden=false;$$('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('#bform').reset();show(0)};
+
+}
+</script>
+</body>
+</html>
