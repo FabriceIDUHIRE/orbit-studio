@@ -113,8 +113,8 @@ ORB.visHTML=(i,label)=>`<div class="vis on ${VCLS[i]}">${VIS[i]}${label?`<small>
 
 /* keep big display lines inside their box with the real (wide) fonts */
 function fitHeads(){
- $$('.phero h1,.hero-ui h1').forEach(h=>{h.style.fontSize='';let s=1;[...h.children].forEach(sp=>{const r=document.createRange();r.selectNodeContents(sp);const w=r.getBoundingClientRect().width,a=sp.clientWidth-6;if(w>a)s=Math.min(s,a/w)});if(s<1)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*s*.98)+'px'});
- $$('.wsrow').forEach(row=>{const bs=$$('b',row);bs.forEach(b=>b.style.fontSize='');let s=1;bs.forEach(b=>{const d=b.dataset,fin=d.count?(d.prefix||'')+(+d.count).toFixed(+d.dec||0)+(d.suffix||''):b.textContent;const c=b.cloneNode();c.textContent=fin;c.style.cssText='position:absolute;visibility:hidden;width:auto';b.parentElement.appendChild(c);const w=c.getBoundingClientRect().width;c.remove();const a=b.parentElement.clientWidth-8;if(w>a)s=Math.min(s,a/w)});if(s<1){const fs=parseFloat(getComputedStyle(bs[0]).fontSize)*s*.94;bs.forEach(b=>b.style.fontSize=fs+'px')}});
+ $$('.phero h1,.hero-ui h1').forEach(h=>{h.style.fontSize='';let s=1;[...h.children].forEach(sp=>{const r=document.createRange();r.selectNodeContents(sp);const w=r.getBoundingClientRect().width,a=sp.clientWidth;if(w>a+1)s=Math.min(s,(a-6)/w)});if(s<1)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*s*.98)+'px'});
+ $$('.wsrow').forEach(row=>{const bs=[...row.querySelectorAll(':scope>div>b')];bs.forEach(b=>b.style.fontSize='');let s=1;bs.forEach(b=>{const d=b.dataset,fin=d.count?(d.prefix||'')+(+d.count).toFixed(+d.dec||0)+(d.suffix||''):b.textContent;const c=b.cloneNode();c.textContent=fin;c.style.cssText='position:absolute;visibility:hidden;width:auto';b.parentElement.appendChild(c);const w=c.getBoundingClientRect().width;c.remove();const a=b.parentElement.clientWidth-8;if(w>a)s=Math.min(s,a/w)});if(s<1){const fs=parseFloat(getComputedStyle(bs[0]).fontSize)*s*.94;bs.forEach(b=>b.style.fontSize=fs+'px')}});
 }
 fitHeads();if(document.fonts)document.fonts.ready.then(fitHeads);addEventListener('resize',fitHeads);addEventListener('load',fitHeads);
 const slist=$('#slist');
