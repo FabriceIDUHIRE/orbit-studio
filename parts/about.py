@@ -57,7 +57,7 @@ ABOUT_CSS = r'''
 .sky{position:absolute;inset:0;background:#0c0c0c}
 #srStars{position:absolute;inset:0;width:100%;height:100%}
 .sun{position:absolute;left:50%;width:min(70vw,640px);aspect-ratio:1;margin-left:calc(min(70vw,640px)/-2);bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffd2bd 0,#ff7a4d 30%,#ff4b1f 55%,#c8320c 100%);box-shadow:0 0 120px 40px rgba(255,75,31,.35);will-change:transform}
-.hills{position:absolute;left:-2%;width:104%;bottom:0;height:32vh;will-change:transform}
+.hills{position:absolute;left:-2%;width:104%;max-width:none;bottom:0;height:32vh;will-change:transform}
 .hills path{fill:currentColor}
 .h3{color:#2a1610;height:40vh}
 .h2{color:#1a0f0b;height:34vh}
