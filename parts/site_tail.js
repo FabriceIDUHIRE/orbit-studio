@@ -182,5 +182,5 @@ requestAnimationFrame(sharedFrame);
 /* prefetch the other pages so they open instantly */
 const pre=new Set();const prefetch=h=>{h=h.split('#')[0];if(pre.has(h))return;pre.add(h);const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.append(l)};
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));
-idle(()=>['index.html','work.html','about.html','studio.html','services.html','contact.html'].forEach(prefetch));
+idle(()=>['index.html','about.html','studio.html','services.html','contact.html'].forEach(prefetch));
 document.addEventListener('pointerover',e=>{const a=e.target.closest('a[href$=".html"],a[href*=".html#"]');if(a)prefetch(a.getAttribute('href'))});
