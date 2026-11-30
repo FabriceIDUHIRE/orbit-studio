@@ -15,11 +15,6 @@
 .sky{position:absolute;inset:0;background:#0c0c0c}
 #srStars{position:absolute;inset:0;width:100%;height:100%}
 .sun{position:absolute;left:50%;width:min(70vw,640px);aspect-ratio:1;margin-left:calc(min(70vw,640px)/-2);bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffd2bd 0,#ff7a4d 30%,#ff4b1f 55%,#c8320c 100%);box-shadow:0 0 120px 40px rgba(255,75,31,.35);will-change:transform}
-.hills{position:absolute;left:-2%;width:104%;max-width:none;bottom:0;height:32vh;will-change:transform}
-.hills path{fill:currentColor}
-.h3{color:#2a1610;height:40vh}
-.h2{color:#1a0f0b;height:34vh}
-.h1{color:#0c0c0c;height:26vh}
 .rcopy{position:absolute;left:0;right:0;top:0;padding-top:clamp(120px,18vh,180px);z-index:3;will-change:transform,opacity}
 .rcopy h1{font-size:clamp(44px,8vw,140px);margin:24px 0 0;line-height:.88}
 .rcopy h1 span{display:block;overflow:hidden;padding-bottom:.04em}
@@ -123,9 +118,6 @@
   <div class="sky" id="sky"></div>
   <canvas id="srStars" aria-hidden="true"></canvas>
   <div class="sun" id="sun" aria-hidden="true"></div>
-  <svg class="hills h3" id="h3" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 C 140 120, 260 110, 380 150 S 620 90, 760 130 S 1020 80, 1180 120 S 1460 100, 1600 140 V300 H0Z"/></svg>
-  <svg class="hills h2" id="h2" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 C 180 150, 300 170, 440 190 S 700 130, 880 170 S 1160 140, 1320 180 S 1520 160, 1600 175 V300 H0Z"/></svg>
-  <svg class="hills h1" id="h1" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 240 C 200 200, 340 215, 520 235 S 820 190, 1000 225 S 1300 200, 1460 230 S 1560 225, 1600 228 V300 H0Z"/></svg>
   <div class="wrap rcopy" id="rcopy">
    <div class="crumb light"><a href="index.html">Home</a><span>/</span><span>About</span></div>
    <h1 class="d"><span><b>Built in Kigali.</b></span><span><b>Made to launch.</b></span></h1>
@@ -213,7 +205,6 @@
 
 /* sunrise */
 const rise=$('#rise'),sky=$('#sky'),sunEl=$('#sun'),rc=$('#rcopy'),rh=$('#rhint'),sc2=$('#srStars'),sctx=sc2.getContext('2d');
-const hs=[$('#h1'),$('#h2'),$('#h3')];
 let rW=0,rH=0,rDpr=1,rLast=-1;const rst=[];{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<160;i++)rst.push({x:r(),y:r()*.75,r:r()*1.4+.3,t:r()*6})}
 const rsz=()=>{rW=rise.querySelector('.rs').clientWidth;rH=rise.querySelector('.rs').clientHeight;rDpr=Math.min(2,devicePixelRatio||1);sc2.width=rW*rDpr;sc2.height=rH*rDpr;rLast=-1};new ResizeObserver(rsz).observe(rise.querySelector('.rs'));rsz();
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
@@ -234,7 +225,6 @@ function riseFrame(t){
  const centreY=-(rH/2-sunH/2);
  const cover=Math.hypot(rW,rH)/sunH*1.15;
  sunEl.style.transform=`translateY(${riseY+(centreY-riseY)*ze}px) scale(${1+(cover-1)*ze**1.6})`;
- hs.forEach((h,i)=>h.style.transform=`translateY(${(i*10+6)*a+ze*rH*(.35+i*.12)}px)`);
  sfill.style.opacity=seg(p,.52,.62);
  rc.style.transform=`translateY(${-a*140}px)`;rc.style.opacity=1-seg(p,.12,.3);
  rh.style.opacity=1-seg(p,0,.05);
