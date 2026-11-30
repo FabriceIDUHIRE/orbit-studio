@@ -21,8 +21,6 @@ function wheelFrame(p){
  $('#wBar').style.width=(p*100)+'%';
 }
 const wGoTo=(i,behavior)=>{const top=scrollY+work.getBoundingClientRect().top+(i/(N-1))*(work.offsetHeight-innerHeight)+2;scrollTo({top,behavior:behavior||(reduce?'auto':'smooth')})};
-$('#wPrev').onclick=()=>wGoTo(Math.max(0,wActive-1));
-$('#wNext').onclick=()=>wGoTo(Math.min(N-1,wActive+1));
 $('#wOpen').onclick=()=>openCase(wActive,wcards[wActive]);
 /* hero cards don't open: they fly you to the wheel, spun to that project */
 document.addEventListener('click',e=>{

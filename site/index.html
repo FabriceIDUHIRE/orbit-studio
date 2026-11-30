@@ -105,16 +105,12 @@
 .wmeta2{font-size:15px;color:var(--mute);margin-top:12px}
 .wtag{font-size:17px;margin-top:8px;max-width:30ch}
 .wctl{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
-.ibtn{width:48px;height:48px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
-.ibtn:hover{background:var(--ink);color:#fff}
-.ibtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wbar{height:3px;background:rgba(12,12,12,.12);border-radius:var(--r-xs);margin-top:24px;overflow:hidden}
 .wbar i{display:block;height:100%;width:0;background:var(--or)}
-.whint{font-size:14px;color:var(--mute);margin-top:12px}
 @media(max-width:760px){
  .work{height:400vh}
  .winfo{top:84px;transform:none;left:16px;right:16px;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
- .winfo .label,.winfo .wtag,.winfo .whint,.winfo .wbar{display:none}
+ .winfo .label,.winfo .wtag,.winfo .wbar{display:none}
  .wnum{margin:0;grid-row:1/3}
  .wnum b{font-size:72px}.wnum span{display:none}
  .winfo h2.d{font-size:26px;margin:0}
@@ -282,11 +278,8 @@
    <p class="wtag" id="wTag"></p>
    <div class="wctl">
     <button class="btn" id="wOpen" type="button">Open case study</button>
-    <button class="ibtn" id="wPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-    <button class="ibtn" id="wNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
    </div>
    <div class="wbar"><i id="wBar"></i></div>
-   <p class="whint">Scroll to spin the wheel. Click any card to open it.</p>
   </div>
  </div>
 </section>
@@ -509,8 +502,6 @@ function wheelFrame(p){
  $('#wBar').style.width=(p*100)+'%';
 }
 const wGoTo=(i,behavior)=>{const top=scrollY+work.getBoundingClientRect().top+(i/(N-1))*(work.offsetHeight-innerHeight)+2;scrollTo({top,behavior:behavior||(reduce?'auto':'smooth')})};
-$('#wPrev').onclick=()=>wGoTo(Math.max(0,wActive-1));
-$('#wNext').onclick=()=>wGoTo(Math.min(N-1,wActive+1));
 $('#wOpen').onclick=()=>openCase(wActive,wcards[wActive]);
 /* hero cards don't open: they fly you to the wheel, spun to that project */
 document.addEventListener('click',e=>{
