@@ -286,8 +286,6 @@ footer{background:var(--ink);color:#fff}
 .menu li:nth-child(2) a.big{transition-delay:.06s}.menu li:nth-child(3) a.big{transition-delay:.12s}.menu li:nth-child(4) a.big{transition-delay:.18s}.menu li:nth-child(5) a.big{transition-delay:.24s}.menu li:nth-child(6) a.big{transition-delay:.3s}
 .menu a.big[aria-current=page]{color:#fff}
 .menu-f{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;font-weight:500}
-.pt{position:fixed;inset:0;z-index:95;background:var(--or);pointer-events:none;clip-path:circle(0px at 50% 50%);animation:ptIn .22s cubic-bezier(.4,0,.2,1) both}
-@keyframes ptIn{from{clip-path:circle(150vmax at 50% 50%)}to{clip-path:circle(0px at 50% 50%)}}
 .js [data-rv]{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .js [data-rv].in{opacity:1;transform:none}
 .js [data-rv="2"]{transition-delay:.1s}.js [data-rv="3"]{transition-delay:.2s}.js [data-rv="4"]{transition-delay:.3s}
