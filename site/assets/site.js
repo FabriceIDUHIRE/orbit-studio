@@ -255,8 +255,8 @@ document.addEventListener('click',e=>{
  if(reduce){location.href=href;return}
  const x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;
  pt.style.animation='none';pt.style.transition='none';pt.style.clipPath=`circle(0px at ${x}px ${y}px)`;pt.offsetWidth;
- pt.style.transition='clip-path .26s cubic-bezier(.6,0,.2,1)';pt.style.clipPath=`circle(150vmax at ${x}px ${y}px)`;
- setTimeout(()=>{location.href=href},240);
+ pt.style.transition='clip-path .18s cubic-bezier(.5,0,.2,1)';pt.style.clipPath=`circle(150vmax at ${x}px ${y}px)`;
+ setTimeout(()=>{location.href=href},70);
 });
 addEventListener('pageshow',e=>{if(e.persisted){pt.style.transition='none';pt.style.clipPath='circle(0px at 50% 50%)'}});
 
