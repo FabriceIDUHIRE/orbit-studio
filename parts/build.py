@@ -123,8 +123,8 @@ studio='''<section class="studio" id="about">
 '''
 home_css=R('home_flight.css')+R('wheel.css')+R('home_proc.css')+R('home_tx.css')+'''
 /* studio teaser */
-.studio{padding-block:clamp(80px,11vw,150px) clamp(48px,7vw,90px)}
-.studio-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.studio{padding-block:var(--section)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
 .st-copy h2.d{font-size:clamp(34px,4.4vw,64px);max-width:min(100%,16ch)}
 .st-copy .nums{margin-top:40px}
 @media(max-width:900px){.studio-grid{grid-template-columns:minmax(0,1fr)}}
