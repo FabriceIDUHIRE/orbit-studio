@@ -375,7 +375,7 @@ $('#again').onclick=()=>{$('#done').hidden=true;$('#bnav').hidden=false;$$('.opt
  const yAt=x=>{let lo=0,hi=L;for(let k=0;k<22;k++){const m=(lo+hi)/2;path.getPointAtLength(m).x<x?lo=m:hi=m}return path.getPointAtLength(lo)};
  nodes.forEach((n,i)=>{const p=yAt(NX[i]);n.style.left=p.x/VW*100+'%';n.style.top=p.y/VH*100+'%'});
  let raf=0;const tick=()=>{raf=0;const vh=innerHeight,desk=getComputedStyle(track).display!=='none';
-  let t;if(reduce)t=1;else if(desk){const r=track.getBoundingClientRect();t=clamp((vh*.85-r.top)/(vh*.55),0,1)}else{const r=list.getBoundingClientRect();t=clamp((vh*.7-r.top)/r.height,0,1)}
+  let t;if(desk){const r=track.getBoundingClientRect();t=clamp((vh*.85-r.top)/(vh*.55),0,1)}else{const r=list.getBoundingClientRect();t=clamp((vh*.7-r.top)/r.height,0,1)}
   sec.style.setProperty('--p',t);
   if(desk){fill.style.strokeDashoffset=L*(1-t);const p=path.getPointAtLength(t*L);dot.style.left=p.x/VW*100+'%';dot.style.top=p.y/VH*100+'%';steps.forEach((s,i)=>{const on=p.x>=NX[i]-8;s.classList.toggle('on',on);nodes[i].classList.toggle('on',on)})}
   else steps.forEach((s,i)=>s.classList.toggle('on',t>=(i+.15)/steps.length))};

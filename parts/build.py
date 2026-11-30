@@ -127,7 +127,7 @@ home_css=R('home_flight.css')+R('wheel.css')+R('home_proc.css')+R('home_tx.css')
 .st-copy h2.d{font-size:clamp(34px,4.4vw,64px);max-width:min(100%,16ch)}
 .st-copy .nums{margin-top:40px}
 @media(max-width:900px){.studio-grid{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-ui h1 span b,.badge svg{animation:none}.flight{height:auto}.fl-stick{position:relative}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-ui h1 span b,.badge svg{animation:none}}
 '''
 home_js=R('flightjs.js').replace("cardHTML(p,i,'fc','tabindex=\"-1\"')","cardHTML(p,i,'fc','tabindex=\"-1\"').replace('data-i=','data-go=').replace('Open the','Spin to the')")+R('wheel.js')+R('procjs.js')+R('txjs.js')+'''
 ORB.onNext=i=>{if(reduce&&!document.querySelector('#work'))return $$('.fb')[i];wGoTo(i,'auto');wLast=-1;wheelFrame(prog(work));return wcards[i]};

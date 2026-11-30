@@ -205,7 +205,7 @@
 .st-copy h2.d{font-size:clamp(34px,4.4vw,64px);max-width:min(100%,16ch)}
 .st-copy .nums{margin-top:40px}
 @media(max-width:900px){.studio-grid{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-ui h1 span b,.badge svg{animation:none}.flight{height:auto}.fl-stick{position:relative}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-ui h1 span b,.badge svg{animation:none}}
 
 </style>
 </head>
@@ -420,8 +420,8 @@ const hold=q=>{const f=Math.floor(q),x=q-f;return f+x-Math.sin(2*Math.PI*x)/(2*M
 const lerp=(a,b,t)=>a+(b-a)*t;
 const geo=[];
 function flightFrame(t){
- const p=reduce?0:flP();
- if(p<=0)idleBase=t*.00016;
+ const p=flP();
+ if(p<=0&&!reduce)idleBase=t*.00016;
  if(p===lastP&&p>0)return;lastP=p;
  /* phase A: headline leaves, system centres */
  const a=ease(clamp(p/.06,0,1));
@@ -483,9 +483,9 @@ function flightFrame(t){
 }
 const scrollToP=(p,behavior)=>{const top=scrollY+fl.getBoundingClientRect().top+p*(fl.offsetHeight-innerHeight);scrollTo({top,behavior:behavior||(reduce?'auto':'smooth')})};
 const goToCard=(i,b)=>scrollToP(pOfCard(i),b);
-$$('[data-launches]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(reduce)$('#fallback').scrollIntoView();else goToCard(0)}));
+$$('[data-launches]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goToCard(0)}));
 $('#skip').onclick=()=>$('#about').scrollIntoView({behavior:reduce?'auto':'smooth'});
-if(reduce){$('#fallback').style.display='block';space.querySelectorAll('.fc').forEach(c=>c.remove())}
+
 
 /* launch wheel: where case studies open */
 const work=$('#work'),wstage=$('#wstage');
@@ -525,7 +525,7 @@ function procFrame(p){
   /* phones: each card drops in when it reaches the lower part of the screen */
   let last=-1;
   pcs.forEach((c,i)=>{
-   const t=c.getBoundingClientRect().top,k=reduce?1:clamp((innerHeight*1.02-t)/(innerHeight*.26),0,1),e=ease(k),side=i%2?1:-1;
+   const t=c.getBoundingClientRect().top,k=clamp((innerHeight*1.02-t)/(innerHeight*.26),0,1),e=ease(k),side=i%2?1:-1;
    c.style.opacity=k>0?Math.min(1,k*2):0;
    c.style.transform=k>=1?`rotate(${rots[i]*.5}deg)`:`translate3d(${(1-e)*side*40}px,${(1-e)*80}px,0) rotate(${rots[i]*.5+(1-e)*side*10}deg)`;
    c.classList.remove('moving');if(k>=1)last=i;
@@ -534,7 +534,6 @@ function procFrame(p){
   ready.classList.toggle('show',last===3);
   return;
  }
- if(reduce)p=1;
  pcs.forEach((c,i)=>{
   const s=i*.17,k=clamp((p-s)/.22,0,1),e=ease(k),side=i%2?1:-1;
   c.style.opacity=k>0?1:0;

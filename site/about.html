@@ -57,7 +57,7 @@
 .ch-bar i{display:block;height:100%;width:0;background:var(--or)}
 #chYear{font-size:28px;font-variant-numeric:tabular-nums}
 .rise.rm{height:auto}.rise.rm .rs{position:relative;height:auto;min-height:100svh}.rise.rm .mstage{position:relative;padding-block:120px}
-@media(prefers-reduced-motion:reduce){.chapters{height:auto}.ch-stick{position:relative;height:auto}.ch-track{overflow-x:auto;scroll-snap-type:x mandatory}.chap{scroll-snap-align:start}}
+
 .stack{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:24px}
 .sc{position:sticky;top:110px;min-height:min(62vh,520px);border-radius:var(--r-2xl);padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center;box-shadow:0 -20px 50px -30px rgba(0,0,0,.35)}
 .sc h3{font-size:clamp(36px,6vw,88px);margin:0 0 20px;line-height:.9}
@@ -244,7 +244,6 @@ const CH=[['2019','One desk','Moise starts the studio from a shared co-working d
 $('#chTrack').innerHTML=CH.map((c,i)=>{const s=46+i*16;return `<article class="chap ${i===CH.length-1?'or':i%3===1?'dk':''}"><b class="d">${c[0]}</b><div class="pl orb" style="width:${s}px;height:${s}px" aria-hidden="true"><s class="rb"></s><b></b><s class="rf"></s></div><div><h3 class="d">${c[1]}</h3><p>${c[2]}</p></div></article>`}).join('');
 const chSec=$('#story'),chTrack=$('#chTrack');let chLast=-1;
 function chFrame(){
- if(reduce)return;
  const r=chSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  const p=clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);if(p===chLast)return;chLast=p;
  const max=chTrack.scrollWidth-chTrack.clientWidth;chTrack.style.transform=`translateX(${-p*max}px)`;

@@ -25,8 +25,8 @@ const hold=q=>{const f=Math.floor(q),x=q-f;return f+x-Math.sin(2*Math.PI*x)/(2*M
 const lerp=(a,b,t)=>a+(b-a)*t;
 const geo=[];
 function flightFrame(t){
- const p=reduce?0:flP();
- if(p<=0)idleBase=t*.00016;
+ const p=flP();
+ if(p<=0&&!reduce)idleBase=t*.00016;
  if(p===lastP&&p>0)return;lastP=p;
  /* phase A: headline leaves, system centres */
  const a=ease(clamp(p/.06,0,1));
@@ -88,7 +88,7 @@ function flightFrame(t){
 }
 const scrollToP=(p,behavior)=>{const top=scrollY+fl.getBoundingClientRect().top+p*(fl.offsetHeight-innerHeight);scrollTo({top,behavior:behavior||(reduce?'auto':'smooth')})};
 const goToCard=(i,b)=>scrollToP(pOfCard(i),b);
-$$('[data-launches]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(reduce)$('#fallback').scrollIntoView();else goToCard(0)}));
+$$('[data-launches]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goToCard(0)}));
 $('#skip').onclick=()=>$('#about').scrollIntoView({behavior:reduce?'auto':'smooth'});
-if(reduce){$('#fallback').style.display='block';space.querySelectorAll('.fc').forEach(c=>c.remove())}
+
 

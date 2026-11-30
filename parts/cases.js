@@ -137,7 +137,7 @@ function caseTick(){
  caseIn.querySelectorAll('[data-along]').forEach(g=>{
   const path=caseIn.querySelector(g.dataset.along);if(!path)return;
   const sec=g.closest('section'),r=sec.getBoundingClientRect(),sr=sheet.getBoundingClientRect();
-  let t=reduce?.5:clamp(1-(r.bottom-sr.top-vh*.3)/Math.max(r.height,1),0,1);
+  let t=clamp(1-(r.bottom-sr.top-vh*.3)/Math.max(r.height,1),0,1);
   const a=+(g.dataset.from||0),b=+(g.dataset.to||1),L=path.getTotalLength(),u=(a+(b-a)*t)*L,pt=path.getPointAtLength(u);
   let rot='';if(g.dataset.rot){const q=path.getPointAtLength(Math.min(L,u+2));rot=` rotate(${Math.atan2(q.y-pt.y,q.x-pt.x)*180/Math.PI})`}
   g.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})${rot}`);
