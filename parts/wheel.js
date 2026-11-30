@@ -6,8 +6,8 @@ let wW=0,wH=0,wActive=-1,wLast=-1;
 const wro=new ResizeObserver(()=>{wW=wstage.clientWidth;wH=wstage.clientHeight;wLast=-1});wro.observe(wstage);
 function wheelFrame(p){
  if(p===wLast)return;wLast=p;
- const mob=wW<760,cw=mob?Math.min(wW*.8,340):clamp(wW*.34,300,470),ch=cw/1.5;
- const R=mob?wH*1.35:Math.max(wH*1.2,820),fx=mob?wW/2:wW*.67,cy=mob?wH*.62:wH/2,cx=fx-R,step=(ch+(mob?22:30))/R,off=p*(N-1);
+ const mob=wW<760,cw=mob?Math.min(wW*.8,340,(wH-380)*1.5):clamp(wW*.34,300,470),ch=cw/1.5;
+ const R=mob?wH*1.35:Math.max(wH*1.2,820),fx=mob?wW/2:wW*.67,cy=mob?(150+wH-230)/2:wH/2,cx=fx-R,step=(ch+(mob?22:30))/R,off=p*(N-1);
  wcards.forEach((c,i)=>{
   const d=i-off,a=d*step,ad=Math.abs(d),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),s=1-Math.min(ad,3)*.07;
   c.style.width=cw+'px';

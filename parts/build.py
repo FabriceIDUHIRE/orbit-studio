@@ -116,7 +116,7 @@ studio='''<section class="studio" id="about">
     <div class="num" data-rv="4"><b class="d" data-count="0">0</b><p>account managers between you and us</p><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="60" rx="46" ry="14" fill="none" stroke="#0c0c0c" stroke-opacity=".45" stroke-width="1.5" transform="rotate(-18 60 60)"/><circle cx="60" cy="60" r="22" fill="#ff4b1f"/><path d="M14 60 A46 14 0 0 0 106 60" fill="none" stroke="#0c0c0c" stroke-width="1.5" transform="rotate(-18 60 60)"/></svg></div>
    </div>
   </div>
-  <div class="crew" aria-label="The crew. Hover a planet to meet them."></div>
+  <div class="crew" aria-label="The crew. Tap or hover a planet to meet them."></div>
  </div>
 </section>
 '''

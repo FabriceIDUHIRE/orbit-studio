@@ -29,7 +29,7 @@
 .space{position:absolute;inset:0;z-index:1}
 .space canvas{position:absolute;inset:0;width:100%;height:100%}
 .lay{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.ring{width:1000px;height:1000px;overflow:visible}
+.ring{width:1000px;height:1000px;max-width:none;overflow:visible}
 .ring ellipse,.ring path,.ring circle{fill:none;vector-effect:non-scaling-stroke}
 .ring ellipse,.ring path{stroke:var(--ink)}
 .ring.back{z-index:2}
@@ -49,7 +49,9 @@
 .fcap i{width:8px;height:8px;border-radius:50%;background:var(--or)}
 .hud{position:absolute;z-index:45;left:max(4vw,16px);right:max(4vw,16px);bottom:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:24px;opacity:0;pointer-events:none}
 .hud.on{pointer-events:auto}
-.hud-l{display:flex;align-items:baseline;gap:12px}
+.hud-l{display:flex;align-items:baseline;gap:12px;min-width:0}
+.hud-l .of{white-space:nowrap}
+.hud-n{min-width:0}
 .hud-l b{font-size:clamp(44px,5vw,72px);line-height:.8}
 .hud-l .of{font-weight:600;color:var(--mute)}
 .hud-n{display:flex;flex-direction:column;margin-left:8px}
@@ -77,5 +79,7 @@
  .hud-n strong{font-size:15px}
  .hud-n span{display:none}
  .hint{top:84px;font-size:13px}
+ .skip{width:44px;padding:0;font-size:0;display:grid;place-items:center}
+ .skip::after{content:"↓";font-size:18px;font-weight:600}
 }
 

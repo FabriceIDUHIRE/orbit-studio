@@ -60,7 +60,7 @@
 .ko-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:var(--pad)}
 .ko-steps>div{border-top:2px solid #0c0c0c;padding-top:16px}
 .ko-steps i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0c0c0c;color:#ff4b1f;font:700 15px var(--text);font-style:normal;margin-bottom:20px}
-.ko-steps b{font-size:clamp(24px,2.4vw,34px)}
+.ko-steps b{display:block;font-size:clamp(24px,2.4vw,34px)}
 .ko-steps p{color:#3a1407;margin-top:8px;font-size:15px}
 
 /* ===== 2 Tidepool ===== */
@@ -113,7 +113,7 @@
 .tp-row.ok b{font-size:18px;color:#ff4b1f}
 .tp-phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--sline);border:1px solid var(--sline);border-radius:var(--r-xl);overflow:hidden;margin-top:var(--pad)}
 .tp-phase>div{background:repeating-radial-gradient(circle at 100% 100%,transparent 0 22px,rgba(255,255,255,.05) 22px 23px),#0c0c0c;padding:24px;min-height:240px;display:flex;flex-direction:column;gap:12px}
-.tp-phase b{font-size:clamp(22px,2.2vw,32px);margin-top:auto}
+.tp-phase b{font-size:clamp(22px,2.2vw,32px);margin-top:12px}
 .tp-phase p{color:#b9b9b2;font-size:15px}
 
 /* ===== 3 Moto Lane ===== */
@@ -345,7 +345,7 @@
 .ny-steps>div{border-radius:var(--r-xl);padding:24px;background:linear-gradient(180deg,var(--g1),#0c0c0c);min-height:260px;display:flex;flex-direction:column;gap:12px}
 .ny-steps>div:nth-child(1){--g1:#3a1407}.ny-steps>div:nth-child(2){--g1:#8f2106}.ny-steps>div:nth-child(3){--g1:#ff4b1f}.ny-steps>div:nth-child(4){--g1:#5a2414}
 .ny-steps small{font-weight:600;font-size:13px}
-.ny-steps b{font-size:clamp(22px,2.2vw,32px);margin-top:auto}
+.ny-steps b{font-size:clamp(22px,2.2vw,32px);margin-top:12px}
 .ny-steps p{font-size:15px;color:#d9d9d2}
 
 /* ===== mobile ===== */
@@ -373,3 +373,15 @@ html.lock .cur{opacity:0!important}
 .fn-paper{container-type:inline-size}
 .cs .fn-paper h2.d{white-space:nowrap;font-size:min(150px,10vw);font-size:min(168px,calc(100cqw / 6.3))}
 @media(max-width:860px){.fn-stamp{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:24px;margin-left:8px}}
+
+/* small phones */
+@media(max-width:560px){
+ .ko-steps{gap:32px 20px}
+ .fn-table table{min-width:0;font-size:14px}
+ .fn-table th:nth-child(3),.fn-table td:nth-child(3),.fn-table th:nth-child(5),.fn-table td:nth-child(5){display:none}
+ .fn-table th{padding:10px 6px;font-size:12px}
+ .fn-table td{padding:14px 6px}
+ .fn-table th:first-child,.fn-table td:first-child{padding-left:0}
+ .fn-table th:last-child,.fn-table td:last-child{padding-right:0;text-align:right;white-space:nowrap}
+}
+@media(max-width:400px){.cbar{gap:8px}.cbtn{padding:0 14px}}

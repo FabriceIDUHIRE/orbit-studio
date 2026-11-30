@@ -40,7 +40,7 @@
 .space{position:absolute;inset:0;z-index:1}
 .space canvas{position:absolute;inset:0;width:100%;height:100%}
 .lay{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.ring{width:1000px;height:1000px;overflow:visible}
+.ring{width:1000px;height:1000px;max-width:none;overflow:visible}
 .ring ellipse,.ring path,.ring circle{fill:none;vector-effect:non-scaling-stroke}
 .ring ellipse,.ring path{stroke:var(--ink)}
 .ring.back{z-index:2}
@@ -60,7 +60,9 @@
 .fcap i{width:8px;height:8px;border-radius:50%;background:var(--or)}
 .hud{position:absolute;z-index:45;left:max(4vw,16px);right:max(4vw,16px);bottom:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:24px;opacity:0;pointer-events:none}
 .hud.on{pointer-events:auto}
-.hud-l{display:flex;align-items:baseline;gap:12px}
+.hud-l{display:flex;align-items:baseline;gap:12px;min-width:0}
+.hud-l .of{white-space:nowrap}
+.hud-n{min-width:0}
 .hud-l b{font-size:clamp(44px,5vw,72px);line-height:.8}
 .hud-l .of{font-weight:600;color:var(--mute)}
 .hud-n{display:flex;flex-direction:column;margin-left:8px}
@@ -88,6 +90,8 @@
  .hud-n strong{font-size:15px}
  .hud-n span{display:none}
  .hint{top:84px;font-size:13px}
+ .skip{width:44px;padding:0;font-size:0;display:grid;place-items:center}
+ .skip::after{content:"↓";font-size:18px;font-weight:600}
 }
 
 /* launch wheel */
@@ -109,14 +113,17 @@
 .wbar i{display:block;height:100%;width:0;background:var(--or)}
 @media(max-width:760px){
  .work{height:400vh}
- .winfo{top:84px;transform:none;left:16px;right:16px;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
- .winfo .label,.winfo .wtag,.winfo .wbar{display:none}
+ /* cards fade out before they reach the nav or the caption, so nothing overlaps */
+ .wstage{-webkit-mask-image:linear-gradient(180deg,transparent 76px,#000 150px,#000 calc(100% - 230px),transparent calc(100% - 178px));mask-image:linear-gradient(180deg,transparent 76px,#000 150px,#000 calc(100% - 230px),transparent calc(100% - 178px))}
+ .winfo{top:auto;bottom:max(20px,env(safe-area-inset-bottom));transform:none;left:16px;right:16px;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
+ .winfo .label,.winfo .wtag{display:none}
  .wnum{margin:0;grid-row:1/3}
- .wnum b{font-size:72px}.wnum span{display:none}
- .winfo h2.d{font-size:26px;margin:0}
+ .wnum b{font-size:64px}.wnum span{display:none}
+ .winfo h2.d{font-size:26px;margin:0;overflow-wrap:anywhere}
  .wmeta2{margin:4px 0 0}
  .wctl{grid-column:1/-1;margin-top:16px}
  .wctl .btn{flex:1}
+ .wbar{grid-column:1/-1;margin-top:16px}
 }
 /* process */
 .proc{position:relative;height:260vh;background:var(--card)}
@@ -146,19 +153,21 @@
 .ready{position:absolute;right:max(4vw,16px);bottom:4%;font:italic 600 clamp(18px,1.8vw,24px) var(--text);display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .5s,transform .5s;transform:translateY(10px)}
 .ready.show{opacity:1;transform:none}
 .ready i{width:40px;height:40px;border-radius:50%;background:var(--or);display:grid;place-items:center}
-@media(max-width:760px){
- .proc{height:240vh}
- .proc-head .lead{display:none}
+@media(max-width:900px){
+ /* phones and tablets: no pinning, a readable column of cards that drop in as you scroll */
+ .proc{height:auto}
+ .proc-sticky{position:relative;height:auto;padding-block:var(--section);overflow:visible}
+ .proc-head .lead{font-size:16px}
+ .stage{flex:none;display:flex;flex-direction:column;gap:32px;margin:40px 0 0;padding-inline:var(--gutter);perspective:none}
  .stage>svg{display:none}
- .pc{width:calc(50% - 22px);padding:20px 16px 16px}
- .pc p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
- .pc h3{font-size:20px}
- .pc .chips{gap:4px}
- .pc .chips span{font-size:10.5px;padding:4px 8px}
- .c1{left:16px;top:4%}.c2{left:calc(50% + 6px);top:12%}.c3{left:16px;top:52%}.c4{left:calc(50% + 6px);top:60%}
- .ready{bottom:2%}
+ .pc{position:relative;left:auto!important;top:auto!important;width:auto;padding:24px 20px 20px}
+ .pc h3{font-size:24px;margin:4px 0 12px}
+ .pc p{font-size:15px}
+ .pc .chips{flex-wrap:wrap}
+ .pc{width:min(calc(100% - 20px),520px)}
+ .c2,.c4{align-self:flex-end}
+ .ready{position:relative;right:auto;bottom:auto;align-self:flex-end;margin-top:4px;font-size:20px}
 }
-@media(max-width:760px) and (max-height:700px){.pc p{display:none}}
 
 .dark{background:var(--ink);color:#fff}
 .dark .lead{color:#c4c4be}
@@ -297,7 +306,7 @@
     <div class="num" data-rv="4"><b class="d" data-count="0">0</b><p>account managers between you and us</p><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="60" rx="46" ry="14" fill="none" stroke="#0c0c0c" stroke-opacity=".45" stroke-width="1.5" transform="rotate(-18 60 60)"/><circle cx="60" cy="60" r="22" fill="#ff4b1f"/><path d="M14 60 A46 14 0 0 0 106 60" fill="none" stroke="#0c0c0c" stroke-width="1.5" transform="rotate(-18 60 60)"/></svg></div>
    </div>
   </div>
-  <div class="crew" aria-label="The crew. Hover a planet to meet them."></div>
+  <div class="crew" aria-label="The crew. Tap or hover a planet to meet them."></div>
  </div>
 </section>
 <section class="proc" id="process">
@@ -323,7 +332,7 @@
  <div class="wrap">
   <div class="svc-head">
    <div><span class="label">What we do</span><h2 class="d">We design momentum, not just impressions</h2></div>
-   <p class="lead">Pick one service or the whole launch. Hover a row for a preview, click it for the full details.</p>
+   <p class="lead">Pick one service or the whole launch. <span class="h-only">Hover a row for a preview, click it for the full details.</span><span class="t-only">Tap a row for the full details.</span></p>
   </div>
   <ol class="slist" id="slist"></ol>
   <a class="btn or" href="services.html" style="margin-top:40px">All services and pricing →</a>
@@ -420,14 +429,14 @@ function flightFrame(t){
  const S0=Math.min(W*.72,H*.66);
  const S=lerp(slotR.s,S0,a),cx=lerp(slotR.x,W/2,a),cy=lerp(slotR.y,H*(W<700?.36:.38),a);
  const travel=ease(clamp((p-.06)/(Q1-.06),0,1));
- const exit=ease(clamp((p-.8)/.17,0,1)),zf=1-exit;
+ const exit=ease(clamp((p-.8)/.2,0,1)),zf=1-.78*exit;
  const ps=(1+.45*travel)*zf+.0001;
  const k=S*ps/1000;
  const ox=cx-500*k,oy=cy-500*k;
  ringBack.style.transform=ringFront.style.transform=`translate(${ox}px,${oy}px) scale(${k})`;
  const pk=k,pox=cx-250*pk,poy=cy-250*pk;
  planet.style.transform=`translate(${pox}px,${poy}px) scale(${pk})`;
- space.style.opacity=1-clamp((exit-.75)/.25,0,1);
+ space.style.opacity=1;
  /* hero minis on the ring */
  const mA=1-clamp(p/.05,0,1),base=idleBase+p*10,tilt=-14*Math.PI/180,rx=480*k,ry=150*k;
  minis.forEach((m,i)=>{
@@ -486,8 +495,8 @@ let wW=0,wH=0,wActive=-1,wLast=-1;
 const wro=new ResizeObserver(()=>{wW=wstage.clientWidth;wH=wstage.clientHeight;wLast=-1});wro.observe(wstage);
 function wheelFrame(p){
  if(p===wLast)return;wLast=p;
- const mob=wW<760,cw=mob?Math.min(wW*.8,340):clamp(wW*.34,300,470),ch=cw/1.5;
- const R=mob?wH*1.35:Math.max(wH*1.2,820),fx=mob?wW/2:wW*.67,cy=mob?wH*.62:wH/2,cx=fx-R,step=(ch+(mob?22:30))/R,off=p*(N-1);
+ const mob=wW<760,cw=mob?Math.min(wW*.8,340,(wH-380)*1.5):clamp(wW*.34,300,470),ch=cw/1.5;
+ const R=mob?wH*1.35:Math.max(wH*1.2,820),fx=mob?wW/2:wW*.67,cy=mob?(150+wH-230)/2:wH/2,cx=fx-R,step=(ch+(mob?22:30))/R,off=p*(N-1);
  wcards.forEach((c,i)=>{
   const d=i-off,a=d*step,ad=Math.abs(d),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),s=1-Math.min(ad,3)*.07;
   c.style.width=cw+'px';
@@ -510,7 +519,21 @@ document.addEventListener('click',e=>{
 });
 /* process cards */
 const proc=$('#process'),pcs=$$('.pc'),rots=[-4,3,-3,4],reveal=$('#trailReveal'),ready=$('#ready');
+const procMob=matchMedia('(max-width:900px)');
 function procFrame(p){
+ if(procMob.matches){
+  /* phones: each card drops in when it reaches the lower part of the screen */
+  let last=-1;
+  pcs.forEach((c,i)=>{
+   const t=c.getBoundingClientRect().top,k=reduce?1:clamp((innerHeight*1.02-t)/(innerHeight*.26),0,1),e=ease(k),side=i%2?1:-1;
+   c.style.opacity=k>0?Math.min(1,k*2):0;
+   c.style.transform=k>=1?`rotate(${rots[i]*.5}deg)`:`translate3d(${(1-e)*side*40}px,${(1-e)*80}px,0) rotate(${rots[i]*.5+(1-e)*side*10}deg)`;
+   c.classList.remove('moving');if(k>=1)last=i;
+  });
+  pcs.forEach((c,i)=>c.classList.toggle('on',i===last));
+  ready.classList.toggle('show',last===3);
+  return;
+ }
  if(reduce)p=1;
  pcs.forEach((c,i)=>{
   const s=i*.17,k=clamp((p-s)/.22,0,1),e=ease(k),side=i%2?1:-1;

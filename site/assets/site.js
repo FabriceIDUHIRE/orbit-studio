@@ -39,7 +39,7 @@ const ORB=window.ORB={onNext:null};
 const STEPS=p=>[['Discover','Two weeks of founder interviews and user calls to find what was really getting in the way.'],['Direction','Three positioning routes, one chosen in a single workshop, written as a one-page brief.'],['Design','Weekly sprints across brand, product and site, tested with real users every Friday.'],['Deliver','Built, shipped and tuned for 30 days after launch with the '+p.n+' team.']];
 const CMETA=p=>`<dl class="cmeta"><div><dt>Client</dt><dd>${p.client}</dd></div><div><dt>Services</dt><dd>${p.serv}</dd></div><div><dt>Timeline</dt><dd>${p.time}</dd></div><div><dt>Team</dt><dd>${p.team}</dd></div></dl>`;
 const CHEAD=p=>`<p class="ckick">${p.sec} · ${p.y}</p><h2 class="d" id="cTitle">${p.n}</h2><p class="ctag">${p.tag}.</p>`;
-const CNEXT=i=>`<button class="cnext" type="button" data-next><span>Next launch</span><b class="d">${P[(i+1)%N].n} →</b></button>`;
+const CNEXT=i=>`<button class="cnext" type="button" data-next><span>Next launch</span><b class="d">${P[(i+1)%N].n}&nbsp;→</b></button>`;
 const sinePath=(y,a,per,len)=>{let d=`M0 ${y}`;for(let x=0;x<len;x+=per)d+=` q${per/4} ${-a} ${per/2} 0 t${per/2} 0`;return d};
 
 const CASES=[
@@ -164,7 +164,9 @@ function caseWire(){
  caseTick();fitTitles();
 }
 /* shrink a title until it fits inside its page (works in every browser) */
-function fitTitles(){caseIn.querySelectorAll('#cTitle,.fn-paper h2').forEach(h=>{h.style.fontSize='';h.style.whiteSpace='nowrap';const box=h.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-24;const r=document.createRange();r.selectNodeContents(h);const w=r.getBoundingClientRect().width;if(w>avail)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*avail/w)+'px'})}
+function fitTitles(){fitWords();caseIn.querySelectorAll('#cTitle,.fn-paper h2').forEach(h=>{h.style.fontSize='';h.style.whiteSpace='nowrap';const box=h.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-24;const r=document.createRange();r.selectNodeContents(h);const w=r.getBoundingClientRect().width;if(w>avail)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*avail/w)+'px'})}
+/* long single words (DIRECTION, DISCOVER) shrink to fit narrow phone cards */
+function fitWords(){const groups=new Map();caseIn.querySelectorAll('h2:not(#cTitle),h3,h4,.d').forEach(h=>{if(h.id==='cTitle'||h.closest('.fn-paper'))return;h.style.fontSize='';const cw=h.clientWidth;if(!cw)return;const sw=h.scrollWidth,k=sw>cw+1?cw/sw*.98:1;const g=h.parentElement.parentElement,key=h.tagName+'|'+h.className;if(!groups.has(g))groups.set(g,new Map());const m=groups.get(g);if(!m.has(key))m.set(key,{k:1,els:[]});const e=m.get(key);e.k=Math.min(e.k,k);e.els.push(h)});groups.forEach(m=>m.forEach(({k,els})=>{if(k<1)els.forEach(h=>h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*k)+'px')}))}
 addEventListener('resize',()=>{if(openI>=0)fitTitles()});
 if(document.fonts)document.fonts.ready.then(()=>{if(openI>=0)fitTitles()});
 function caseTick(){

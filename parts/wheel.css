@@ -17,12 +17,15 @@
 .wbar i{display:block;height:100%;width:0;background:var(--or)}
 @media(max-width:760px){
  .work{height:400vh}
- .winfo{top:84px;transform:none;left:16px;right:16px;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
- .winfo .label,.winfo .wtag,.winfo .wbar{display:none}
+ /* cards fade out before they reach the nav or the caption, so nothing overlaps */
+ .wstage{-webkit-mask-image:linear-gradient(180deg,transparent 76px,#000 150px,#000 calc(100% - 230px),transparent calc(100% - 178px));mask-image:linear-gradient(180deg,transparent 76px,#000 150px,#000 calc(100% - 230px),transparent calc(100% - 178px))}
+ .winfo{top:auto;bottom:max(20px,env(safe-area-inset-bottom));transform:none;left:16px;right:16px;width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:end}
+ .winfo .label,.winfo .wtag{display:none}
  .wnum{margin:0;grid-row:1/3}
- .wnum b{font-size:72px}.wnum span{display:none}
- .winfo h2.d{font-size:26px;margin:0}
+ .wnum b{font-size:64px}.wnum span{display:none}
+ .winfo h2.d{font-size:26px;margin:0;overflow-wrap:anywhere}
  .wmeta2{margin:4px 0 0}
  .wctl{grid-column:1/-1;margin-top:16px}
  .wctl .btn{flex:1}
+ .wbar{grid-column:1/-1;margin-top:16px}
 }

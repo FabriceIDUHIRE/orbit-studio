@@ -34,14 +34,14 @@ function flightFrame(t){
  const S0=Math.min(W*.72,H*.66);
  const S=lerp(slotR.s,S0,a),cx=lerp(slotR.x,W/2,a),cy=lerp(slotR.y,H*(W<700?.36:.38),a);
  const travel=ease(clamp((p-.06)/(Q1-.06),0,1));
- const exit=ease(clamp((p-.8)/.17,0,1)),zf=1-exit;
+ const exit=ease(clamp((p-.8)/.2,0,1)),zf=1-.78*exit;
  const ps=(1+.45*travel)*zf+.0001;
  const k=S*ps/1000;
  const ox=cx-500*k,oy=cy-500*k;
  ringBack.style.transform=ringFront.style.transform=`translate(${ox}px,${oy}px) scale(${k})`;
  const pk=k,pox=cx-250*pk,poy=cy-250*pk;
  planet.style.transform=`translate(${pox}px,${poy}px) scale(${pk})`;
- space.style.opacity=1-clamp((exit-.75)/.25,0,1);
+ space.style.opacity=1;
  /* hero minis on the ring */
  const mA=1-clamp(p/.05,0,1),base=idleBase+p*10,tilt=-14*Math.PI/180,rx=480*k,ry=150*k;
  minis.forEach((m,i)=>{
