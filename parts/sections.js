@@ -35,7 +35,7 @@ if(canHover){
  $('#slist').addEventListener('pointerleave',()=>spv.classList.remove('on'));
 }
 /* founders: transmissions */
-const TX=[['AM','Aline M.','Co-founder, Kora','We came in with a spreadsheet of features and left with a product our users explain to each other.','Kigali · 2026'],['DO','David O.','CEO, Paperplane','They shipped our site in five weeks. It still converts better than every variant we have tested since.','Nairobi · 2024'],['GU','Grace U.','Founder, Nyota','They argued with us in the best way. The brand is sharper because they pushed back.','Lagos · 2024']];
+const TX=[['AM','Aline M.','Co-founder, Tuesday','We came in with a spreadsheet of features and left with a product our users explain to each other.','Kigali · 2026'],['DO','David O.','CEO, Before Six','They shipped our site in five weeks. It still converts better than every variant we have tested since.','Nairobi · 2024'],['GU','Grace U.','Founder, Noon Skin','They argued with us in the best way. The brand is sharper because they pushed back.','Lagos · 2024']];
 $('#txList').innerHTML=TX.map((t,i)=>`<button class="tx-tab" role="tab" type="button" aria-selected="${i===0}" data-t="${i}"><i>${t[0]}</i><div><b>${t[1]}</b><span>${t[2]}</span></div><u></u></button>`).join('');
 $('#wave').innerHTML='<i></i>'.repeat(48);
 const waveBars=$$('#wave i'),txQ=$('#txQ'),tabs=$$('.tx-tab');

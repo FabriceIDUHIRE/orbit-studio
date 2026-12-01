@@ -270,7 +270,7 @@
   </div>
   <p class="hint" id="hint">Keep scrolling to fly. Stop to look around.</p>
   <div class="hud" id="hud">
-   <div class="hud-l"><b class="d" id="hNum">01</b><span class="of" id="hOf">/ 08</span><div class="hud-n"><strong id="hName">Kora</strong><span id="hMeta">Fintech · 2026</span></div></div>
+   <div class="hud-l"><b class="d" id="hNum">01</b><span class="of" id="hOf">/ 08</span><div class="hud-n"><strong id="hName">Tuesday</strong><span id="hMeta">Fintech · 2026</span></div></div>
    <div class="hud-bar"><i id="hBar"></i></div>
    <button class="skip" id="skip" type="button">Skip to studio ↓</button>
   </div>
@@ -284,7 +284,7 @@
   <div class="winfo">
    <span class="label">Selected launches</span>
    <div class="wnum"><b class="d" id="wNum">01</b><span id="wOf">/ 08</span></div>
-   <h2 class="d" id="wName">Kora</h2>
+   <h2 class="d" id="wName">Tuesday</h2>
    <p class="wmeta2" id="wMeta">Fintech · 2026</p>
    <p class="wtag" id="wTag"></p>
    <div class="wctl">
@@ -550,7 +550,7 @@ function procFrame(p){
 
 
 /* founders: transmissions */
-const TX=[['AM','Aline M.','Co-founder, Kora','We came in with a spreadsheet of features and left with a product our users explain to each other.','Kigali · 2026'],['DO','David O.','CEO, Paperplane','They shipped our site in five weeks. It still converts better than every variant we have tested since.','Nairobi · 2024'],['GU','Grace U.','Founder, Nyota','They argued with us in the best way. The brand is sharper because they pushed back.','Lagos · 2024']];
+const TX=[['AM','Aline M.','Co-founder, Tuesday','We came in with a spreadsheet of features and left with a product our users explain to each other.','Kigali · 2026'],['DO','David O.','CEO, Before Six','They shipped our site in five weeks. It still converts better than every variant we have tested since.','Nairobi · 2024'],['GU','Grace U.','Founder, Noon Skin','They argued with us in the best way. The brand is sharper because they pushed back.','Lagos · 2024']];
 $('#txList').innerHTML=TX.map((t,i)=>`<button class="tx-tab" role="tab" type="button" aria-selected="${i===0}" data-t="${i}"><i>${t[0]}</i><div><b>${t[1]}</b><span>${t[2]}</span></div><u></u></button>`).join('');
 $('#wave').innerHTML='<i></i>'.repeat(48);
 const waveBars=$$('#wave i'),txQ=$('#txQ'),tabs=$$('.tx-tab');

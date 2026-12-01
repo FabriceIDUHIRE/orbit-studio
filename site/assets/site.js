@@ -6,14 +6,14 @@ const ease=k=>1-(1-k)**3;
 const pad=i=>String(i+1).padStart(2,'0');
 
 const P=[
- {n:"Kora",sec:"Fintech",y:"2026",t:"o",tag:"Savings circles, rebuilt for phones",client:"Kora Financial",serv:"Brand, mobile app, launch site",time:"9 weeks",team:"4 people",m:[["3.1×","more savings circles created in month one"],["62%","of sign-ups came from member invites"],["4.8","App Store rating at launch"]],ch:"Community savings groups ran on paper ledgers and group chats. Kora had a working backend and a product nobody could explain in one sentence.",ap:"We named the one core action, start a circle, built the brand around a ring that fills as members pay in, and cut onboarding from eleven screens to four."},
- {n:"Tidepool",sec:"Climate data",y:"2026",t:"k",tag:"Ocean sensor data that city planners can actually read",client:"Tidepool Labs",serv:"Product design, design system",time:"12 weeks",team:"5 people",m:[["11","coastal cities on the platform"],["−40%","time to a planner's first report"],["2.4×","demo-to-trial conversion"]],ch:"The data was excellent. The dashboard was a wall of numbers that only Tidepool's own scientists could read.",ap:"We designed around the three questions planners really ask, turned raw readings into tide-line charts, and built a visual language from survey-map contours."},
- {n:"Moto Lane",sec:"Mobility",y:"2025",t:"w",tag:"E-bike rentals for a city of hills",client:"Moto Lane",serv:"Brand, rider app, website",time:"8 weeks",team:"4 people",m:[["18k","rides in the first quarter"],["90s","from download to first ride"],["4.7","average rider rating"]],ch:"Riders didn't trust that a rented e-bike would make it up the hill home, so most never tried one.",ap:"Battery range became the hero of every screen: a live hill-by-hill estimate before you unlock, and a brand built from topographic stripes."},
- {n:"Haven",sec:"Health",y:"2025",t:"p",tag:"Telehealth that feels like texting a friend who's a doctor",client:"Haven Care",serv:"Product design, brand refresh",time:"10 weeks",team:"5 people",m:[["7 min","median wait for a clinician"],["81%","finish their first consult"],["2.9×","repeat visits vs. the old app"]],ch:"Patients abandoned long intake forms before ever reaching a clinician, and the app looked like hospital paperwork.",ap:"We replaced the form with a conversation, showed the doctor's face and wait time up front, and softened the brand without losing clinical trust."},
- {n:"Fieldnote",sec:"Agritech",y:"2025",t:"s",tag:"A marketplace that pays farmers before harvest",client:"Fieldnote",serv:"Brand, web app, pitch deck",time:"11 weeks",team:"6 people",m:[["2,300","farmers onboarded by field agents"],["$4.1M","in forward contracts year one"],["Series A","closed with the launch deck"]],ch:"Buyers and cooperatives spoke different languages, and agents onboarded farmers on feature phones with patchy signal.",ap:"An offline-first agent app, contracts written in plain language, and a brand that looks like a well-kept field ledger."},
- {n:"Paperplane",sec:"Logistics",y:"2024",t:"w",tag:"Same-day delivery for small shops",client:"Paperplane Delivery",serv:"Launch website, brand",time:"5 weeks",team:"3 people",m:[["5 wks","from kickoff to live site"],["+48%","merchant sign-ups vs. old site"],["0.9s","largest contentful paint"]],ch:"A great courier network hidden behind a website that read like a freight company from 2009.",ap:"We sold the promise in one line, showed a live delivery map on the homepage, and built the whole site in a CMS the team edits daily."},
- {n:"Lumen",sec:"Edtech",y:"2024",t:"o",tag:"Exam prep that adapts every night",client:"Lumen Learning",serv:"Product design, motion",time:"10 weeks",team:"5 people",m:[["+23 pts","average mock-exam improvement"],["5.6","sessions per student each week"],["68%","day-30 retention"]],ch:"Students opened the app, saw a mountain of topics and closed it again.",ap:"Each night Lumen now plans tomorrow's 20 minutes. We designed the daily card, the streak system and the small celebrations around it."},
- {n:"Nyota",sec:"Consumer",y:"2024",t:"k",tag:"Skincare made for equatorial sun",client:"Nyota Skin",serv:"Brand, packaging, online store",time:"9 weeks",team:"4 people",m:[["Sold out","first batch in 9 days"],["38%","of buyers reordered in 60 days"],["4.2%","store conversion rate"]],ch:"A strong formula competing on shelves full of imported brands that never mentioned the climate their buyers live in.",ap:"We built the brand on the sun's path across the equator, designed packaging that reads at arm's length, and launched with a store built for mobile money."}
+ {n:"Tuesday",sec:"Fintech",y:"2026",t:"o",tag:"Savings groups, moved from notebooks to phones",client:"Tuesday Savings Ltd",serv:"Brand, mobile app, launch site",time:"9 weeks",team:"4 people",m:[["1,240", "groups started in the first month"], ["61%", "of members joined from an invite"], ["4.7", "App Store rating, 900+ reviews"]],ch:"Savings groups ran on notebooks and WhatsApp voice notes. The founders had a working backend and no simple way to say what the app was for.",ap:"We built everything around one action, start a group, and one picture: a ring that fills as members pay in. Onboarding went from eleven screens to four."},
+ {n:"Secchi",sec:"Water data",y:"2026",t:"k",tag:"Lake Kivu water readings that officers can act on",client:"Secchi Water Analytics",serv:"Product design, design system",time:"12 weeks",team:"5 people",m:[["9", "offices using it every week"], ["20 min", "to build the weekly report, down from two days"], ["38", "buoys reporting every ten minutes"]],ch:"Thirty-eight buoys on Lake Kivu sent good data every ten minutes. The only people who could read the dashboard were the two scientists who built it.",ap:"We sat with officers in Rubavu and Karongi, wrote down the three questions they ask every week, and built one screen for each. Raw readings became a single line with an alert threshold."},
+ {n:"Gear Two",sec:"Mobility",y:"2025",t:"w",tag:"E-bike rentals for a city built on hills",client:"Gear Two Mobility",serv:"Brand, rider app, website",time:"8 weeks",team:"4 people",m:[["17,860", "rides in the first quarter"], ["96 s", "from download to first ride"], ["4.6", "average rider rating"]],ch:"People liked the idea but didn't believe a rented e-bike would get them up the last hill home, so most never unlocked one.",ap:"Battery range leads every screen: before you unlock, the app shows how much charge each hill on your route will take. The brand comes from contour lines on a survey map of Kigali."},
+ {n:"Callback",sec:"Health",y:"2025",t:"p",tag:"Telehealth where a clinician calls you back in minutes",client:"Callback Health",serv:"Product design, brand refresh",time:"10 weeks",team:"5 people",m:[["6 min", "median wait for a call back"], ["4 of 5", "patients finish their first consult"], ["2,900", "consults in the first month"]],ch:"The old app opened with a 14-question form. Most patients gave up before a clinician ever saw their case.",ap:"We cut the form to three questions and moved the rest into the call. The home screen shows who will call you and roughly when, and the brand got warmer without looking less clinical."},
+ {n:"Early Rain",sec:"Agritech",y:"2025",t:"s",tag:"Farmers get paid before the harvest, not after",client:"Early Rain Agri",serv:"Brand, web app, pitch deck",time:"11 weeks",team:"6 people",m:[["2,317", "farmers signed up by field agents"], ["$3.8M", "in forward contracts, year one"], ["Series A", "closed on the launch deck"]],ch:"Buyers and cooperatives used different words for the same contract, and field agents signed farmers up on basic phones with one bar of signal.",ap:"We built an agent app that works offline and syncs later, rewrote every contract in plain Kinyarwanda and English, and made the brand look like a well-kept ledger."},
+ {n:"Before Six",sec:"Logistics",y:"2024",t:"w",tag:"Order by noon, delivered before six",client:"Before Six Couriers",serv:"Launch website, brand",time:"5 weeks",team:"3 people",m:[["5 wks", "from kickoff to live site"], ["312", "shops signed up in month one"], ["1.1 s", "to load on a 3G phone"]],ch:"The courier network was fast. The website looked like a freight company's from 2009 and never said the one thing shops cared about.",ap:"We put the promise in the headline, order by noon and it's there before six, added a live map of today's deliveries, and handed over a CMS the team updates every morning."},
+ {n:"Second Read",sec:"Edtech",y:"2024",t:"o",tag:"Exam prep that re-teaches what you missed, every night",client:"Second Read Ltd",serv:"Product design, motion",time:"10 weeks",team:"5 people",m:[["+17 pts", "average mock-exam gain"], ["5", "nights a week the average student opens it"], ["64%", "still using it after 30 days"]],ch:"Students opened the app, saw 140 topics and closed it again.",ap:"Every night the app now picks tomorrow's 20 minutes from what you got wrong today. We designed that daily card, the streak and the small moments around it."},
+ {n:"Noon Skin",sec:"Consumer",y:"2024",t:"k",tag:"Sun care made for the equator at midday",client:"Noon Skin Co.",serv:"Brand, packaging, online store",time:"9 weeks",team:"4 people",m:[["Sold out", "first 4,000 bottles in 9 days"], ["37%", "of buyers reordered within 60 days"], ["1 in 3", "orders paid with mobile money"]],ch:"A good sunscreen on shelves next to imported brands, none of which mentioned the sun their buyers actually live under.",ap:"We built the brand on the sun's path across the equator, made packaging you can read from arm's length, and launched a store that takes mobile money."}
 ];
 const N=P.length;
 
@@ -43,7 +43,7 @@ const CNEXT=i=>`<button class="cnext" type="button" data-next><span>Next launch<
 const sinePath=(y,a,per,len)=>{let d=`M0 ${y}`;for(let x=0;x<len;x+=per)d+=` q${per/4} ${-a} ${per/2} 0 t${per/2} 0`;return d};
 
 const CASES=[
-/* 1 Kora: the savings ring */
+/* 1 Tuesday: the savings ring */
 (p,i)=>{
  const mem=Array.from({length:10},(_,k)=>{const a=k/10*2*Math.PI-Math.PI/2,x=(200+160*Math.cos(a)).toFixed(1),y=(200+160*Math.sin(a)).toFixed(1);return `<g class="ko-m${k<7?' paid':''}" style="--d:${(.25+k*.09).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${(+y+5).toFixed(1)}">${k+1}</text></g>`}).join('');
  const off=[22,38,4];
@@ -57,27 +57,27 @@ const CASES=[
   <section class="ko-steps">${STEPS(p).map((s,k)=>`<div data-cr><i>${k+1}</i><b class="d">${s[0]}</b><p>${s[1]}</p></div>`).join('')}</section>
   ${CNEXT(i)}</div>`},
 
-/* 2 Tidepool: the data dashboard */
+/* 2 Secchi: the lake data dashboard */
 (p,i)=>{
- const rd=['SST 26.4°C','TIDE +1.20 m','SALINITY 35.1 PSU','WAVE 0.8 m','STATIONS 214 LIVE','MOMBASA · DAR · ZANZIBAR'];
+ const rd=['WATER 23.8°C','CLARITY 4.6 m','OXYGEN 6.9 mg/L','LEVEL 1,462.3 m','BUOYS 38 LIVE','RUBAVU · KARONGI · RUSIZI'];
  return `<section class="tp-hero"><svg class="tp-waves" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">${[0,1,2,3,4,5].map(k=>`<path d="${sinePath(60+k*44,18+k*4,300,2400)}" style="--s:${9+k*3}s" class="${k===2?'hot':''}"/>`).join('')}</svg>
   <div class="cin tp-copy">${CHEAD(p)}</div>
   <div class="tp-tick" aria-hidden="true"><div>${[...rd,...rd].map(r=>`<span>${r}</span>`).join('')}</div></div></section>
  <div class="cin">${CMETA(p)}
-  <section class="tp-dash" data-cr><aside><small>Planner questions</small><div class="on"><i>01</i>Will this street flood?</div><div><i>02</i>Where is the water warming?</div><div><i>03</i>What changed this week?</div></aside>
-   <div class="tp-main"><div class="tp-top"><b>Mombasa · Likoni ferry</b><span>Tide line, next 72 h</span></div>
-    <svg viewBox="0 0 600 220" aria-hidden="true">${[40,90,140,190].map(y=>`<path d="M0 ${y}H600" class="gl"/>`).join('')}<path d="M0 70H600" class="flood"/><text x="596" y="62" class="fl">FLOOD LINE</text>
+  <section class="tp-dash" data-cr><aside><small>What officers ask</small><div class="on"><i>01</i>Can intake pump 2 run today?</div><div><i>02</i>Where is the algae spreading?</div><div><i>03</i>What changed this week?</div></aside>
+   <div class="tp-main"><div class="tp-top"><b>Rubavu · Intake pump 2</b><span>Algae index, next 72 h</span></div>
+    <svg viewBox="0 0 600 220" aria-hidden="true">${[40,90,140,190].map(y=>`<path d="M0 ${y}H600" class="gl"/>`).join('')}<path d="M0 70H600" class="flood"/><text x="596" y="62" class="fl">ALERT LINE</text>
      <path d="M0 150 C60 110 90 100 140 120 S230 190 280 150 S360 40 420 60 S520 170 600 120 V220 H0Z" class="area"/><path d="M0 150 C60 110 90 100 140 120 S230 190 280 150 S360 40 420 60 S520 170 600 120" class="line" pathLength="1"/><circle cx="403" cy="58" r="7" class="dot"/></svg>
-    <div class="tp-chips"><span>High tide 14:20</span><span class="hot">Above flood line for 2 h</span><span>Confidence 92%</span></div></div></section>
+    <div class="tp-chips"><span>Peak at 15:00</span><span class="hot">Above alert line for 2 h</span><span>Confidence 87%</span></div></div></section>
   <section class="tp-two"><div data-cr><small>// the challenge</small><p>${p.ch}</p></div><div data-cr><small>// what we did</small><p>${p.ap}</p></div></section>
-  <section class="tp-read" data-cr><div class="tp-cmd"><i></i><i></i><i></i><span>tidepool report --launch</span></div>${p.m.map(m=>`<div class="tp-row"><span>${m[1]}</span><em></em><b>${m[0]}</b></div>`).join('')}<div class="tp-row ok"><span>status</span><em></em><b>shipped ✓</b></div></section>
+  <section class="tp-read" data-cr><div class="tp-cmd"><i></i><i></i><i></i><span>secchi report --launch</span></div>${p.m.map(m=>`<div class="tp-row"><span>${m[1]}</span><em></em><b>${m[0]}</b></div>`).join('')}<div class="tp-row ok"><span>status</span><em></em><b>shipped ✓</b></div></section>
   <section class="tp-phase">${STEPS(p).map((s,k)=>`<div data-cr><small>Phase 0${k+1}</small><b class="d">${s[0]}</b><p>${s[1]}</p></div>`).join('')}</section>
   ${CNEXT(i)}</div>`},
 
-/* 3 Moto Lane: hills and range */
+/* 3 Gear Two: hills and range */
 (p,i)=>{
  const prof='M0 250 L120 205 L210 225 L330 140 L430 170 L560 70 L660 115 L780 50 L900 120 L1020 90 L1200 150';
- const hills=[['Lakeside flat','+1%','1.2 km',94],['Market climb','+7%','0.8 km',78],['Ridge road','+4%','2.1 km',63],['Home hill','+9%','0.6 km',51]];
+ const hills=[['Nyabugogo flat','+1%','1.2 km',94],['Kimironko climb','+7%','0.8 km',78],['Rebero ridge','+4%','2.1 km',63],['The last hill home','+9%','0.6 km',51]];
  return `<section class="ml-hero"><div class="cin ml-top"><div>${CHEAD(p)}</div></div>
   <div class="ml-prof" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"><path d="${prof} V300 H0Z" class="ml-area"/>${[1,2,3].map(k=>`<path d="${prof}" transform="translate(0 ${k*14})" class="ml-ln"/>`).join('')}<path id="mlp" d="${prof}" class="ml-main"/>
    ${[0,2,4,6,8].map((k,j)=>`<text x="${60+j*270}" y="292" class="ml-km">KM ${k}</text>`).join('')}<g data-along="#mlp" data-from=".05" data-to=".95"><circle r="16" class="ml-r1"/><circle r="7" class="ml-r2"/></g></svg></div></section>
@@ -88,22 +88,22 @@ const CASES=[
   <section class="ml-route">${STEPS(p).map((s,k)=>`<div data-cr><em>KM ${k*2}</em><b class="d">${s[0]}</b><p>${s[1]}</p></div>`).join('')}</section>
   ${CNEXT(i)}</div>`},
 
-/* 4 Haven: the whole story as a chat */
+/* 4 Callback: the whole story as a chat */
 (p,i)=>{
  const L=(t,cls='')=>`<div class="hv-b l ${cls}" data-cr><span class="hv-av">${PROFILE}</span><p>${t}</p></div>`,R=t=>`<div class="hv-b r" data-cr><p>${t}</p></div>`,S=t=>`<div class="hv-sys" data-cr>${t}</div>`;
  return `<section class="hv-hero cin">${CHEAD(p)}
-  <div class="hv-chat" aria-hidden="true"><div class="hv-head"><span class="hv-av">${PROFILE}</span><div><b>Dr. Amani</b><small><i></i>Usually replies in 7 min</small></div></div>
+  <div class="hv-chat" aria-hidden="true"><div class="hv-head"><span class="hv-av">${PROFILE}</span><div><b>Nurse Claudine</b><small><i></i>Calls back in about 6 min</small></div></div>
    <div class="hv-msgs"><p class="r" style="--d:.3s">Hi, my daughter has had a fever since last night</p><p class="l" style="--d:1s">I'm here. How high is it right now?</p><p class="r" style="--d:1.7s">38.6°C. She's drinking water</p><p class="typing l" style="--d:2.4s"><i></i><i></i><i></i></p></div></div></section>
  <div class="cin">${CMETA(p)}
   <section class="hv-thread">
-   ${S('Before Haven')}${L(p.ch)}${R('So what did you change?')}${L(p.ap)}
+   ${S('Before Callback')}${L(p.ch)}${R('So what did you change?')}${L(p.ap)}
    ${S('How it went')}${STEPS(p).map(s=>L(`<b>${s[0]}.</b> ${s[1]}`)).join('')}
    ${S('After launch')}
   </section>
   <section class="hv-receipts">${p.m.map(m=>`<div data-cr><b class="d">${m[0]}</b><span>${m[1]}</span><small>Delivered ✓✓</small></div>`).join('')}</section>
   ${CNEXT(i)}</div>`},
 
-/* 5 Fieldnote: a field ledger */
+/* 5 Early Rain: a field ledger */
 (p,i)=>{
  const rows=[['Mukamana E.','Maize','2.5','$310','Mar 14'],['Habimana J.','Beans','1.0','$120','Feb 02'],['Uwase C.','Coffee','3.2','$540','May 20'],['Niyonzima P.','Sorghum','1.8','$190','Mar 30'],['Ingabire D.','Potatoes','2.0','$260','Apr 11']];
  return `<section class="cin fn-hero"><div class="fn-paper"><div class="fn-hd"><span>Contract No. 0005</span><span>Season 2025 A</span></div>${CHEAD(p)}<div class="fn-stamp" aria-hidden="true">Paid before<br>harvest</div></div></section>
@@ -114,28 +114,28 @@ const CASES=[
   <section class="fn-season">${STEPS(p).map((s,k)=>`<div data-cr><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M0 34H80"/>${Array.from({length:k+1},(_,j)=>`<path d="M${12+j*18} 34c0-9 6-12 10-12c0 7-5 12-10 12" class="lf"/>`).join('')}</svg><small>${['Plant','Grow','Tend','Harvest'][k]}</small><b class="d">${s[0]}</b><p>${s[1]}</p></div>`).join('')}</section>
   ${CNEXT(i)}</div>`},
 
-/* 6 Paperplane: a delivery route */
+/* 6 Before Six: a delivery route */
 (p,i)=>{
  const stops=[['09:00','Order placed','The challenge',p.ch],['10:30','Picked up','What we did',p.ap],...STEPS(p).map((s,k)=>[['11:15','12:40','14:05','15:30'][k],'Stop 0'+(k+1),s[0],s[1]])];
  const bar=k=>Array.from({length:34},(_,j)=>`<i style="width:${1+((j*7+k*3)%4)}px"></i>`).join('');
- return `<section class="pp-hero"><div class="cin pp-top"><p class="ckick">${p.sec} · Departs 09:00 · Arrives same day</p><h2 class="d" id="cTitle">${p.n}</h2><p class="ctag">${p.tag}.</p></div>
+ return `<section class="pp-hero"><div class="cin pp-top"><p class="ckick">${p.sec} · Order by 12:00 · There before 18:00</p><h2 class="d" id="cTitle">${p.n}</h2><p class="ctag">${p.tag}.</p></div>
   <svg class="pp-sky" viewBox="0 0 1200 300" aria-hidden="true"><path id="ppp" d="M40 270 C260 280 300 120 520 150 S820 260 900 120 S1060 30 1160 50" class="pp-path"/><g class="pp-pin"><circle cx="40" cy="270" r="9"/><text x="40" y="250">SHOP</text></g><g class="pp-pin end"><circle cx="1160" cy="50" r="9"/><text x="1160" y="30">DOOR</text></g>
    <g data-along="#ppp" data-rot="1" data-from=".02" data-to=".98"><path d="M-22 -14 L24 0 L-14 12 L-8 0Z" class="pp-plane"/><path d="M-8 0 L24 0" class="pp-fold"/></g></svg></section>
  <div class="cin">${CMETA(p)}
   <section class="pp-route">${stops.map(s=>`<div class="pp-stop" data-cr><time>${s[0]}</time><i></i><div><small>${s[1]}</small><h3 class="d">${s[2]}</h3><p>${s[3]}</p></div></div>`).join('')}<div class="pp-stop end" data-cr><time>16:10</time><i></i><div><small>Delivered</small><h3 class="d">Live in 5 weeks</h3></div></div></section>
-  <section class="pp-labels">${p.m.map((m,k)=>`<div class="pp-label" data-cr><div class="pp-lh"><b>PAPERPLANE</b><span>SAME DAY</span></div><b class="d">${m[0]}</b><span>${m[1]}</span><div class="pp-bar" aria-hidden="true">${bar(k)}</div><small>PP-2024-00${k+1} · KGL</small></div>`).join('')}</section>
+  <section class="pp-labels">${p.m.map((m,k)=>`<div class="pp-label" data-cr><div class="pp-lh"><b>BEFORE SIX</b><span>SAME DAY</span></div><b class="d">${m[0]}</b><span>${m[1]}</span><div class="pp-bar" aria-hidden="true">${bar(k)}</div><small>B6-2024-00${k+1} · KGL</small></div>`).join('')}</section>
   ${CNEXT(i)}</div>`},
 
-/* 7 Lumen: streaks and daily cards */
+/* 7 Second Read: streaks and daily cards */
 (p,i)=>`<section class="lu-hero cin"><div>${CHEAD(p)}</div>
   <div class="lu-streak" aria-hidden="true"><div class="lu-sh"><b class="d">23</b><span>day streak</span></div><div class="lu-grid">${Array.from({length:30},(_,k)=>`<i class="${k<22?'on':k===22?'now':''}" style="--k:${k}"></i>`).join('')}</div><small>Tonight: plan for tomorrow ready at 21:00</small></div></section>
  <div class="cin">${CMETA(p)}
   <section class="lu-today"><h3 class="d" data-cr>Tomorrow's<br>20 minutes</h3><div class="lu-cards"><div class="lu-card" data-cr><small>Day 01 · 8 min</small><h4 class="d">The challenge</h4><p>${p.ch}</p><span class="lu-tag">Read</span></div><div class="lu-card" data-cr><small>Day 02 · 12 min</small><h4 class="d">What we did</h4><p>${p.ap}</p><span class="lu-tag">Practice</span></div></div></section>
   <section class="lu-flash"><h3 data-cr>How it went <span>Tap or hover a card to flip it</span></h3><div>${STEPS(p).map((s,k)=>`<div class="lu-fc" tabindex="0" data-cr><div class="lu-in"><div class="f"><small>Card ${k+1} of 4</small><b class="d">${s[0]}</b></div><div class="b"><p>${s[1]}</p></div></div></div>`).join('')}</div></section>
-  <section class="lu-report" data-cr><div class="lu-rh"><div><small>Launch report card</small><h3 class="d">Lumen Learning</h3></div><span class="lu-grade d">A+</span></div>${p.m.map(m=>`<div class="lu-row"><span>${m[1]}</span><b class="d">${m[0]}</b></div>`).join('')}</section>
+  <section class="lu-report" data-cr><div class="lu-rh"><div><small>Launch report card</small><h3 class="d">${p.client}</h3></div><span class="lu-grade d">A+</span></div>${p.m.map(m=>`<div class="lu-row"><span>${m[1]}</span><b class="d">${m[0]}</b></div>`).join('')}</section>
   ${CNEXT(i)}</div>`,
 
-/* 8 Nyota: the sun's path */
+/* 8 Noon Skin: the sun's path */
 (p,i)=>`<section class="ny-hero"><svg class="ny-sky" viewBox="0 0 1200 480" aria-hidden="true"><path id="nya" d="M100 440 A500 400 0 0 1 1100 440" class="ny-arc"/><path d="M0 440H1200" class="ny-hz"/>
    ${[['06:00',100],['12:00',600],['18:00',1100]].map((t,k)=>`<text x="${t[1]}" y="${k===1?24:470}" class="ny-t">${t[0]}</text>`).join('')}
    <g data-along="#nya" data-from=".08" data-to=".6"><circle r="78" class="ny-glow"/><circle r="44" class="ny-sun"/></g></svg>
@@ -143,7 +143,7 @@ const CASES=[
  <div class="cin">${CMETA(p)}
   <section class="ny-day">${[['06:00','Sunrise','The challenge',p.ch,.12],['12:00','Noon','What we did',p.ap,.5],['18:00','Sunset','The result',p.m[0][0]+', '+p.m[0][1]+'.',.88]].map(d=>`<div data-cr><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M5 46A45 40 0 0 1 95 46" class="a"/><path d="M0 46H100" class="h"/><circle cx="${(50-45*Math.cos(d[4]*Math.PI)).toFixed(1)}" cy="${(46-40*Math.sin(d[4]*Math.PI)).toFixed(1)}" r="6"/></svg><small>${d[0]} · ${d[1]}</small><h3 class="d">${d[2]}</h3><p>${d[3]}</p></div>`).join('')}</section>
   <section class="ny-uv" data-cr><div class="ny-uvh"><h3 class="d">Built for UV 11+</h3><p>Midday sun on the equator sits at the very top of the scale. The whole brand starts there.</p></div><div class="ny-scale">${Array.from({length:11},(_,k)=>`<i style="--k:${k}"><span>${k+1}</span></i>`).join('')}</div><div class="ny-mk"><span>Equator at noon</span></div></section>
-  <section class="ny-pack" data-cr aria-hidden="true">${[['SPF 50','Sun fluid',1],['SPF 30','Day cream',.82],['After sun','Gel',.66]].map(b=>`<div class="ny-b" style="--h:${b[2]}"><div class="cap"></div><div class="body"><b>NYOTA</b><span>${b[0]}</span><small>${b[1]}</small></div></div>`).join('')}</section>
+  <section class="ny-pack" data-cr aria-hidden="true">${[['SPF 50','Sun fluid',1],['SPF 30','Day cream',.82],['After sun','Gel',.66]].map(b=>`<div class="ny-b" style="--h:${b[2]}"><div class="cap"></div><div class="body"><b>NOON</b><span>${b[0]}</span><small>${b[1]}</small></div></div>`).join('')}</section>
   <section class="ny-met">${p.m.map(m=>`<div data-cr><b class="d">${m[0]}</b><span>${m[1]}</span></div>`).join('')}</section>
   <section class="ny-steps">${STEPS(p).map((s,k)=>`<div data-cr><small>${['Dawn','Morning','Afternoon','Dusk'][k]}</small><b class="d">${s[0]}</b><p>${s[1]}</p></div>`).join('')}</section>
   ${CNEXT(i)}</div>`

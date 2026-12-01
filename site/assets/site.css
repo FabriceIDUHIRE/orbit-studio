@@ -401,7 +401,7 @@ main,footer{overflow-x:clip}
 .cs .ckick,.cs h2.d,.cs .ctag{animation:csIn .9s cubic-bezier(.2,.7,.2,1) both}
 .cs h2.d{animation-delay:.08s}.cs .ctag{animation-delay:.16s}
 
-/* ===== 1 Kora ===== */
+/* ===== 1 Tuesday ===== */
 .ko-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,80px)}
 .ko-ring svg{width:100%;display:block;overflow:visible}
 .ko-track{fill:none;stroke:rgba(12,12,12,.18);stroke-width:2}
@@ -450,7 +450,7 @@ main,footer{overflow-x:clip}
 .ko-steps b{display:block;font-size:clamp(24px,2.4vw,34px)}
 .ko-steps p{color:#3a1407;margin-top:8px;font-size:15px}
 
-/* ===== 2 Tidepool ===== */
+/* ===== 2 Secchi ===== */
 .tp-hero{position:relative;overflow:hidden;padding-block:clamp(48px,7vw,96px) 0;border-bottom:1px solid var(--sline)}
 .tp-waves{position:absolute;inset:auto 0 60px 0;width:100%;height:58%;opacity:.9}
 .tp-waves path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.4;animation:tpW var(--s) linear infinite;vector-effect:non-scaling-stroke}
@@ -503,7 +503,7 @@ main,footer{overflow-x:clip}
 .tp-phase b{font-size:clamp(22px,2.2vw,32px);margin-top:12px}
 .tp-phase p{color:#b9b9b2;font-size:15px}
 
-/* ===== 3 Moto Lane ===== */
+/* ===== 3 Gear Two ===== */
 .ml-hero{padding-top:clamp(40px,6vw,80px)}
 .ml-prof{margin-top:clamp(12px,2vw,32px);border-bottom:2px solid #0c0c0c}
 .ml-prof svg{display:block;width:100%;height:clamp(200px,24vw,340px);overflow:visible}
@@ -541,7 +541,7 @@ main,footer{overflow-x:clip}
 .ml-route b{display:block;font-size:clamp(22px,2.4vw,34px);margin:8px 0}
 .ml-route p{color:#55554f;font-size:15px}
 
-/* ===== 4 Haven ===== */
+/* ===== 4 Callback ===== */
 .hv-hero{text-align:center;padding-block:clamp(40px,6vw,80px);display:flex;flex-direction:column;align-items:center}
 .hv-hero .ctag{margin-inline:auto}
 .hv-av{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#0c0c0c;color:#ffb29a;overflow:hidden}
@@ -575,7 +575,7 @@ main,footer{overflow-x:clip}
 .hv-receipts span{color:#d9d9d2}
 .hv-receipts small{margin-top:auto;padding-top:16px;color:#ffb29a;font-size:12px;text-align:right}
 
-/* ===== 5 Fieldnote ===== */
+/* ===== 5 Early Rain ===== */
 .fn-hero{padding-block:clamp(32px,5vw,64px)}
 .fn-paper{position:relative;background:#fbfaf4;color:#0c0c0c;border-radius:var(--r-sm);padding:clamp(24px,4vw,56px) clamp(24px,4vw,56px) clamp(32px,5vw,64px) clamp(56px,7vw,120px);background-image:linear-gradient(90deg,transparent calc(clamp(40px,5vw,80px)),#ff4b1f calc(clamp(40px,5vw,80px)),#ff4b1f calc(clamp(40px,5vw,80px) + 2px),transparent calc(clamp(40px,5vw,80px) + 2px)),repeating-linear-gradient(transparent 0 33px,rgba(12,80,160,.14) 33px 34px);box-shadow:0 2px 0 #d8d6cc,0 4px 0 #f5f3ec,0 6px 0 #d8d6cc,0 30px 60px -30px rgba(0,0,0,.35)}
 .fn-hd{display:flex;justify-content:space-between;gap:12px;font:500 13px var(--mono);color:#55554f;margin-bottom:32px}
@@ -612,7 +612,7 @@ main,footer{overflow-x:clip}
 .fn-season b{display:block;font-size:clamp(22px,2.2vw,30px);margin:8px 0 8px}
 .fn-season p{font-size:15px;color:#55554f}
 
-/* ===== 6 Paperplane ===== */
+/* ===== 6 Before Six ===== */
 .pp-hero{padding-top:clamp(40px,6vw,80px);overflow:hidden}
 .pp-sky{display:block;width:100%;height:auto;overflow:visible;margin-top:-20px}
 .pp-path{fill:none;stroke:#0c0c0c;stroke-width:2;stroke-dasharray:6 8}
@@ -641,7 +641,7 @@ main,footer{overflow-x:clip}
 .pp-bar i{background:#0c0c0c}
 .pp-label small{font:500 11px var(--mono);color:#55554f}
 
-/* ===== 7 Lumen ===== */
+/* ===== 7 Second Read ===== */
 .lu-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,80px)}
 .lu-streak{background:#0c0c0c;color:#fff;border-radius:var(--r-2xl);padding:clamp(24px,3vw,40px)}
 .lu-sh{display:flex;align-items:baseline;gap:12px}
@@ -685,7 +685,7 @@ main,footer{overflow-x:clip}
 .lu-row:last-child{border:0}
 .lu-row b{font-size:clamp(30px,4vw,60px);color:#ff4b1f}
 
-/* ===== 8 Nyota ===== */
+/* ===== 8 Noon Skin ===== */
 .ny-hero{padding-top:clamp(32px,4vw,64px)}
 .ny-sky{display:block;width:100%;height:min(48vh,40vw);overflow:visible}
 .ny-arc{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.6;stroke-dasharray:4 8}
@@ -756,7 +756,7 @@ main,footer{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.cs *{animation:none!important;transition:none!important}.cs [data-cr],.ko-m{opacity:1!important;transform:none!important}.ko-fill{stroke-dashoffset:34}.lu-grid i.on{background:#fff;border-color:#fff}.fn-stamp{opacity:.9}.hv-msgs p{opacity:1}}
 
 html.lock .cur{opacity:0!important}
-/* Fieldnote title always sits inside the notebook margins */
+/* Early Rain title always sits inside the notebook margins */
 .fn-paper{container-type:inline-size}
 .cs .fn-paper h2.d{white-space:nowrap;font-size:min(150px,10vw);font-size:min(168px,calc(100cqw / 6.3))}
 @media(max-width:860px){.fn-stamp{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:24px;margin-left:8px}}
@@ -772,3 +772,4 @@ html.lock .cur{opacity:0!important}
  .fn-table th:last-child,.fn-table td:last-child{padding-right:0;text-align:right;white-space:nowrap}
 }
 @media(max-width:400px){.cbar{gap:8px}.cbtn{padding:0 14px}}
+.tp-row b,.fn-ledger b,.lu-row b{white-space:nowrap}
