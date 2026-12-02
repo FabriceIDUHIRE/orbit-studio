@@ -18,7 +18,7 @@ const P=[
 const N=P.length;
 
 /* cards markup: every launch has its own illustration */
-const KICK=['Savings','Ocean data','Mobility','Care','Harvest','Delivery','Learning','Skincare'];
+const KICK=['Savings','Water data','Mobility','Care','Harvest','Delivery','Learning','Skincare'];
 const ring=()=>Array.from({length:10},(_,k)=>{const a=k/10*2*Math.PI-Math.PI/2;return `<circle cx="${(25+19*Math.cos(a)).toFixed(1)}" cy="${(25+19*Math.sin(a)).toFixed(1)}" r="4" ${k<7?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.5"'}/>`}).join('');
 const CVIS=[
  ()=>`${ring()}<circle cx="25" cy="25" r="7" fill="var(--acc)"/><path d="M58 34h58" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="M58 34h40" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round"/><path d="M58 20h30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>`,
